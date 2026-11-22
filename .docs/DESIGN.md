@@ -399,13 +399,32 @@ Abertura, login, carteira e geração de roteiro têm coreografias próprias des
 
 - Estilo **linha**, grade 24 × 24, traço **2 px**, pontas e junções **arredondadas**, `currentColor` (equivalente ao estilo Lucide). Ícones preenchidos só para: estrela, play, coração curtido.
 - Tamanhos: 12–14 (dentro de tags/chips), 16–18 (botões e linhas), 20–22 (navegação, ícones de lista), 24–28 (destaques, ações do feed).
-- Conjunto usado: search, home, compass, bag, user, users, plus, minus, back, right, down, arrowr, close, check, share, bell, pin, map, route, walk, car, cal, clock, heart, heartf, chat, bookmark, send, star, play, wallet, file, link, upload, copy, trash, camera, edit, eye, eyeoff, lock, mail, globe, flag, city, bed, plane, ticket, bus, health, wifi, food, landmark, coin, cloud, plug, bulb, spark, zap, crown, moon, sun, settings, filter, undo, dots, shirt, grip (6 pontos, alça de arrastar).
+- Conjunto usado: search, home, compass, bag, user, users, plus, minus, back, right, down, arrowr, close, check, share, bell, pin, map, route, walk, car, cal, clock, heart, heartf, chat, bookmark, send, star, play, wallet, file, link, upload, copy, trash, camera, edit, eye, eyeoff, lock, mail, globe, flag, city, bed, plane, ticket, bus, health, wifi, food, landmark, coin, cloud, plug, bulb, spark, zap, crown, moon, sun, settings, filter, undo, dots, shirt, grip (6 pontos, alça de arrastar), coffee, cocktail, castle, church, tree, waves, mountain, shop, pin (categorias de lugar; pin = genérica).
 - **Ícone padronizado (“jicon”)**: bloco roxo `#2B207F`, ícone lima, sombra roxa leve, raio ≈ 1/3. Usado em ações rápidas (48 px), Jornada (32 px), papéis (36 px), dica de 14 dias (32 px).
 - **Ícone de categoria**: bloco `#EBE8FF`, ícone roxo, raio 1/3 do lado (padrão 42 px, ícone 45% do lado).
 - Biblioteca Flutter de ícones: `A DEFINIR` (precisa ter o estilo acima).
 - **Sem emoji** em nenhuma parte da interface.
 
 ## Imagery
+
+### Imagem genérica por categoria de lugar
+Para lugares sem foto. Fundo: `radial-gradient(120% 90% at 28% 18%, rgba(255,255,255,.24), transparent 58%)` sobre `linear-gradient(150deg, inicial, final)`; ícone de linha branco 95% centralizado com 42% do menor lado (capa: 128 px a 32%). Mesmo raio do contêiner onde aparece. Não muda no modo noturno.
+
+| # | Categoria | Ícone | Cor inicial | Cor final |
+| --- | --- | --- | --- | --- |
+| 1 | Restaurante | talheres | `#D2553A` | `#9E3720` |
+| 2 | Café e doces | xícara | `#B9773F` | `#86501F` |
+| 3 | Bar e vida noturna | taça | `#4A3BB0` | `#241A70` |
+| 4 | Museu e arte | templo com colunas | `#7B5CD6` | `#4E35A3` |
+| 5 | Monumento e história | castelo | `#A07A3C` | `#6E5222` |
+| 6 | Igreja e religioso | igreja | `#8E5C9E` | `#5E3A6E` |
+| 7 | Parque e natureza | árvore | `#3F9460` | `#25653E` |
+| 8 | Praia e mar | sol e ondas | `#2C8DC4` | `#1A5F8C` |
+| 9 | Mirante | montanha | `#E08B2C` | `#B0601A` |
+| 10 | Compras e mercado | sacola | `#CF4A86` | `#962B5C` |
+| 11 | **Outros e não identificados** (genérica) | pin de localização | `#8E8AA6` | `#5E5A78` |
+
+**A Regra da Categoria Visível.** Lugar sem foto nunca mostra placeholder cinza nem ícone genérico de “imagem”: sempre a arte da sua categoria.
 
 - Fotos reais de destinos, sempre `cover`, sangrando até a borda em capas (300–420 px de altura) e cartões de vídeo.
 - Degradê de legibilidade: de baixo `rgba(12,10,28,.9–.95)` até transparente em 60–72%; topo escuro curto (`.45–.55` → 0 em 20–45%) quando há botões sobre a foto.
@@ -564,7 +583,7 @@ Feed, abertura, login e fotos não mudam. Transição de fundo 400 ms.
 | Curvas | `Cubic(0.32, 0.72, 0, 1)`, `Cubic(0.2, 0.8, 0.2, 1)`, `Cubic(0.3, 1.5, 0.5, 1)` |
 | Folhas | `showModalBottomSheet` com `isScrollControlled`, raio 30, alça própria |
 | Tema | `ThemeMode.system` como padrão |
-| Textos | sempre via `gen_l10n` (nenhuma string fixa no widget), em `pt-BR`, `pt-PT`, `en` e `es` |
+| Textos | sempre via `gen_l10n` (nenhuma string fixa no widget), em `pt-BR`, `en` e `es` |
 | Bandeiras | SVG circle-flags como assets |
 
 Referência visual executável: protótipo HTML (artefato “MayahTrip · protótipo interativo”); em caso de dúvida, o protótipo e `BUSINESS/` vencem este resumo — e a divergência deve ser registrada.
@@ -581,7 +600,7 @@ Referência visual executável: protótipo HTML (artefato “MayahTrip · protó
 | `frontend-design` | anthropics/skills | Direção estética para UI nova, evitando visual genérico |
 | `web-design-guidelines` | vercel-labs/agent-skills | Revisão de acessibilidade/UX (útil no painel Angular e no protótipo web) |
 | `flutter-apply-architecture-best-practices` | flutter/agent-plugins | Estruturar camadas UI/Logic/Data no app |
-| `flutter-internationalization` | MADTeacher/mad-agents-skills | Strings de UI com `gen_l10n`: Português (Brasil) `pt-BR`, Português (Portugal) `pt-PT`, English `en`, Español `es` |
+| `flutter-internationalization` | MADTeacher/mad-agents-skills | Strings de UI com `gen_l10n`: Português (Brasil) `pt-BR`, English `en`, Español `es` |
 | `playwright` | openai/skills | Capturar e comparar telas do protótipo/painel |
 | `grill-me` | mattpocock/skills | Pressionar uma proposta de design antes de implementar |
 | `find-skills` / `skill-creator` | vercel-labs / anthropics | Descobrir ou criar novas skills |

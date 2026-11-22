@@ -128,7 +128,7 @@ Regras fechadas:
 - Trocar a senha encerra as outras sessões. “Sair” encerra só a sessão local.
 - Google OAuth: a API valida o token. Google e e-mail/senha são métodos distintos.
 - Handoff: o access token não vai na URL. Só o código opaco. A duração exata do código é `A DEFINIR` (a spec propõe 60 segundos).
-- Idioma da conta é um dos quatro: `pt-BR`, `pt-PT`, `en`, `es`. Sem localização, ou país fora da lista de `BUSINESS/35`, o padrão é `pt-BR` e BRL.
+- Idioma da conta é um dos três: `pt-BR`, `en`, `es`. Sem localização, ou país fora da lista de `BUSINESS/35`, o padrão é `pt-BR` e BRL.
 - Exclusão de usuário do app é lógica. Dá para restaurar (`PANEL/`).
 
 `A DEFINIR`: pedido de follow em perfil privado.
@@ -148,7 +148,7 @@ País e cidade visitados: marcação manual ou a viagem criada para aquele lugar
 
 Relação: `continents → countries → regions → cities`.
 
-Idiomas oficiais das traduções: `pt-BR`, `pt-PT`, `en`, `es`.
+Idiomas oficiais das traduções: `pt-BR`, `en`, `es`.
 
 Quem mantém essa base (importação, correção manual, CRUD no painel) é `A DEFINIR`. A ingestão pode gravar coordenada e referência externa sem esperar um mapa-múndi editável.
 
@@ -159,7 +159,7 @@ O identificador do lugar é do MayahTrip. Provedor externo é fonte de enriqueci
 | Tabela | Responsabilidade |
 | --- | --- |
 | `places` | Ficha. `city_id`, nome de origem, slug, descrição, latitude, longitude, site, telefone, status |
-| `place_translations` | Nome e descrição nos quatro idiomas |
+| `place_translations` | Nome e descrição nos três idiomas |
 | `place_categories` | Categorias |
 | `place_category_translations` | Tradução das categorias |
 | `place_category_relations` | Lugar e categoria, N:N |
@@ -317,7 +317,7 @@ Documentos: viagem, quem enviou, chave no storage, nome, mime, tamanho, data. O 
 | --- | --- |
 | `notifications` | Notificação da central |
 | `notification_deliveries` | Entrega por canal |
-| `notification_templates` | Texto nos quatro idiomas |
+| `notification_templates` | Texto nos três idiomas |
 | `device_push_tokens` | Token do aparelho |
 | `notification_events` | Histórico do envio |
 
@@ -332,7 +332,7 @@ O painel já descreve o comercial em `PANEL/05` a `PANEL/15`. O banco cobre esse
 | Tabela | Responsabilidade |
 | --- | --- |
 | `plans` | Plano. O Free existe desde o início, não se desativa e não se exclui |
-| `plan_translations` | Nome e texto nos quatro idiomas |
+| `plan_translations` | Nome e texto nos três idiomas |
 | `plan_features` | Features gravadas pelo administrador. Sem preço padrão no código |
 | `plan_prices` | Preço, duração e ciclo. Plano sem preço não ativa, exceto o Free |
 | `user_subscriptions` | Assinatura vigente |

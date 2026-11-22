@@ -38,7 +38,7 @@ Modo noturno e a tabela inteira: `DESIGN.md`, seção Dark Mode. Feed, abertura,
 - Remoção oferece Desfazer no toast (3,2 s).
 - Selo de viagem: “Em N dias” e “Acontecendo agora” no canto superior esquerdo da imagem; “Rascunho” no canto inferior direito.
 - Sem selo Explorador, sem selo verificado, sem botão de mensagem no perfil.
-- Texto da interface via `gen_l10n` (app) ou i18n (painel), nos quatro idiomas: Português (Brasil) `pt-BR`, Português (Portugal) `pt-PT`, English `en`, Español `es`. Nenhuma frase fixa no componente.
+- Texto da interface via `gen_l10n` (app) ou i18n (painel), nos três idiomas: Português (Brasil) `pt-BR`, English `en`, Español `es`. Nenhuma frase fixa no componente.
 
 ## Componentes de referência
 

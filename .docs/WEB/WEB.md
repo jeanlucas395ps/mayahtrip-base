@@ -19,7 +19,7 @@ Não há roteiro, feed, gasto nem Maya neste site.
 
 ## 3. Idioma
 
-Os mesmos quatro da interface: Português (Brasil), Português (Portugal), English e Español. O site abre no idioma da conta.
+Os mesmos três da interface: Português (Brasil), English e Español. O site abre no idioma da conta.
 
 ## 4. Índice
 

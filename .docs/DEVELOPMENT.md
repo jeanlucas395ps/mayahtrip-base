@@ -11,7 +11,7 @@ A fonte de comportamento é `BUSINESS/`. A fonte visual é `DESIGN.md`. A fonte 
 - Nomes de domínio saem do glossário de `BUSINESS.md` (viagem, parada, deslocamento, rascunho, carteira, acerto, Maya).
 - Regra de negócio mora no domínio da API. Controller, widget e componente de painel só traduzem entrada e saída.
 - Teste o comportamento. Um bug corrigido ganha um teste que falharia antes do conserto.
-- Texto de interface nunca fica fixo no widget: `gen_l10n` no app, i18n no painel, i18next nas mensagens da API voltadas ao usuário. Os quatro idiomas são Português (Brasil) `pt-BR`, Português (Portugal) `pt-PT`, English `en` e Español `es`. Toda string de interface existe nos quatro.
+- Texto de interface nunca fica fixo no widget: `gen_l10n` no app, i18n no painel, i18next nas mensagens da API voltadas ao usuário. Os três idiomas são Português (Brasil) `pt-BR`, English `en` e Español `es`. Toda string de interface existe nos três.
 - `A DEFINIR` no negócio não vira comportamento inventado.
 
 ## 2. App Flutter
@@ -35,7 +35,7 @@ Regras do produto no cliente:
 - Documentos da viagem têm caminho offline. O restante do app pode exigir rede; não prometa offline além do que `BUSINESS/25` pede.
 - O app não chama fornecedor externo (OpenAI, Google, Asaas, SMTP).
 
-Idiomas: `flutter-internationalization`, com `pt-BR`, `pt-PT`, `en` e `es`. O formato numérico segue `BUSINESS/35`.
+Idiomas: `flutter-internationalization`, com `pt-BR`, `en` e `es`. O formato numérico segue `BUSINESS/35`.
 
 ## 3. API NestJS
 
@@ -65,7 +65,7 @@ Regras:
 - Segredo só em variável de ambiente. `.env` não entra no Git.
 - Argon2id para senha (`ARCHITECTURE.md` §3 — fonte de stack). Trocar a senha invalida as outras sessões (`BUSINESS.md` §4.7).
 - Estrutura do banco (tabela, índice, coluna) é criada e versionada por migrations TypeORM, nunca por sincronização automática (`synchronize: true`). Toda mudança de schema é um arquivo de migration no controle de versão, mesmo em desenvolvimento local. O modelo está em `TECH/TECH.md`. O ORM está em `mayahtrip-backend/adrs/0001-identidade-tokens-persistencia.md`.
-- Maya: o caso de uso devolve texto e atalhos no idioma da interface ativo (`pt-BR`, `pt-PT`, `en` ou `es`). Não há caso de uso “Maya grava roteiro”.
+- Maya: o caso de uso devolve texto e atalhos no idioma da interface ativo (`pt-BR`, `en` ou `es`). Não há caso de uso “Maya grava roteiro”.
 
 Testes com Vitest: domínio e casos de uso sem I/O; adaptadores com banco ou contrato; HTTP do módulo com o testing module do Nest. Nome: `deve <comportamento> quando <condição>`.
 
@@ -78,7 +78,7 @@ O comportamento está em `WEB/`. O site chama a API. Não chama a Asaas no brows
 ## 5. Painel Angular
 
 - Angular 22, signals para estado de tela, NgRx só para estado que atravessa várias telas.
-- Textos do painel nos quatro idiomas da interface: Português (Brasil) `pt-BR`, Português (Portugal) `pt-PT`, English `en`, Español `es`.
+- Textos do painel nos três idiomas da interface: Português (Brasil) `pt-BR`, English `en`, Español `es`.
 - O painel consome a API. Não acessa Postgres, Redis, Kafka, Google Cloud Storage nem Asaas direto do browser.
 - Playwright no repositório do painel para fluxo de operação; o repositório `mayahtrip-e2e` cobre a jornada do viajante.
 - Telas do painel já especificadas: `PANEL/`. A operação de ingestão, catálogo e papéis está em `TECH/TECH.md`. Não crie tela fora desses dois lugares.

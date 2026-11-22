@@ -12,7 +12,7 @@ Operar a plataforma: ver o que está acontecendo, cuidar de contas e viagens, co
 
 - Login com e-mail e senha de administrador.
 - Conta inativa não entra.
-- A interface usa os quatro idiomas do produto: Português (Brasil), Português (Portugal), English e Español.
+- A interface usa os três idiomas do produto: Português (Brasil), English e Español.
 - O painel fala só com a API. Não chama Asaas, Google, OpenAI, banco, Redis, storage nem Kafka a partir do browser.
 
 ## 3. Regras globais

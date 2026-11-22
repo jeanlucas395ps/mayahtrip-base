@@ -38,9 +38,9 @@ Slogan exibido na abertura: “Sua viagem, *inteira*, num só lugar.” Slogan d
 - Preferências por tipo de notificação: Usuário sempre recebo todas.
 
 ### 4.2 Idioma e moeda (ver `35-idioma-e-moeda.md`)
-- A interface existe só em quatro idiomas: **Português (Brasil)** (`pt-BR`), **Português (Portugal)** (`pt-PT`), **English** (`en`) e **Español** (`es`). App, mensagens da API e painel usam os mesmos quatro.
+- A interface existe só em três idiomas: **Português (Brasil)** (`pt-BR`), **English** (`en`) e **Español** (`es`). App, mensagens da API e painel usam os mesmos três.
 - Por padrão, **idioma e moeda vêm da localização do usuário**, escolhendo um desses quatro. A opção padrão nas preferências é “Minha localização”.
-- Se o usuário escolher um idioma ou moeda no perfil, **a escolha do perfil sempre prevalece** sobre a localização. O idioma escolhido é um dos quatro.
+- Se o usuário escolher um idioma ou moeda no perfil, **a escolha do perfil sempre prevalece** sobre a localização. O idioma escolhido é um dos três.
 - Valores são armazenados na moeda original do lançamento e **exibidos convertidos** para a moeda de exibição pelo câmbio do dia.
 - Fusos horários são sempre mostrados em relação à localização atual do usuário (ex.: “+1h”, “Mesmo horário de Lisboa”).
 

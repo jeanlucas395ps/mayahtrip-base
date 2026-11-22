@@ -41,7 +41,7 @@ Ao enviar nome, e-mail e senha válidos para o endpoint de cadastro, uma conta e
 - Validação de borda (nome, formato de e-mail, tamanho mínimo de senha, aceite de termos) com mensagens equivalentes às de `.docs/BUSINESS/02-cadastro-e-verificacao.md`.
 - Hash da senha com Argon2id antes de persistir (ver D-1).
 - Criação da conta em estado pendente (não confirmada).
-- Geração do código de verificação de 4 dígitos, válido por 10 minutos, e envio por e-mail via SMTP Hostinger, no idioma da interface ativo (`pt-BR`, `pt-PT`, `en`, `es`).
+- Geração do código de verificação de 4 dígitos, válido por 10 minutos, e envio por e-mail via SMTP Hostinger, no idioma da interface ativo (`pt-BR`, `en`, `es`).
 - Tratamento de e-mail já existente sem abrir brecha de enumeração de contas (ver D-2).
 - Limite de taxa por IP e por e-mail para a criação de conta (ver D-3).
 - Correlation id, log estruturado sem PII e métricas de latência/erro deste endpoint, desde já (`DEVELOPMENT.md` §11).

@@ -34,7 +34,7 @@ Perfil → indicadores Continentes/Países/Cidades, mini mapa, Configurações �
 - **+ Planejar viagem para cá** → assistente.
 
 ## Folha “Marcar países”
-Busca + lista alfabética, no idioma da interface ativo (`pt-BR`, `pt-PT`, `en` ou `es`), de todos os países: bandeira 32 px · nome · continente · caixa de seleção. Países que vêm de viagem não podem ser desmarcados (aviso “Já vem de uma viagem sua”).
+Busca + lista alfabética, no idioma da interface ativo (`pt-BR`, `en` ou `es`), de todos os países: bandeira 32 px · nome · continente · caixa de seleção. Países que vêm de viagem não podem ser desmarcados (aviso “Já vem de uma viagem sua”).
 
 ## Regras de cálculo
 1. **Visitado** = país de viagem com data já passada **ou** marcado manualmente.

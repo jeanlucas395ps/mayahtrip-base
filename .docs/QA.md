@@ -40,7 +40,7 @@ Use só as linhas do sistema que a mudança tocou.
 - [ ] Fluxo conferido contra o arquivo `BUSINESS/` da tela, inclusive estados vazio, erro e carregando
 - [ ] Visual conferido contra `DESIGN.md` (cor, tipo, raio, movimento)
 - [ ] Sem emoji, sem cor nova, sem string fora do `gen_l10n`
-- [ ] Textos da tela existem em `pt-BR`, `pt-PT`, `en` e `es`
+- [ ] Textos da tela existem em `pt-BR`, `en` e `es`
 - [ ] Toque com área no padrão do design
 - [ ] Reduzir movimento desliga a animação
 - [ ] Modo claro e noturno, quando a tela não for exceção (feed, abertura, login e foto não mudam)
@@ -55,7 +55,7 @@ Use só as linhas do sistema que a mudança tocou.
 - [ ] Lista paginada
 - [ ] Log com correlation id e sem senha, token ou documento
 - [ ] Maya não persiste viagem, roteiro ou gasto
-- [ ] Mensagem ao usuário, e-mail e resposta da Maya estão no idioma da interface (`pt-BR`, `pt-PT`, `en` ou `es`)
+- [ ] Mensagem ao usuário, e-mail e resposta da Maya estão no idioma da interface (`pt-BR`, `en` ou `es`)
 
 ### Painel
 
@@ -64,7 +64,7 @@ Use só as linhas do sistema que a mudança tocou.
 - [ ] Contraste AA
 - [ ] Loading, erro e vazio
 - [ ] Nenhuma chamada direta a Asaas, Google ou banco a partir do browser
-- [ ] Textos do painel existem em `pt-BR`, `pt-PT`, `en` e `es`
+- [ ] Textos do painel existem em `pt-BR`, `en` e `es`
 
 ### Dados e integração
 

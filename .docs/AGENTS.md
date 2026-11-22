@@ -1,6 +1,6 @@
 # Agentes
 
-Como um agente de código trabalha neste repositório e, depois, nos quatro repositórios de código. Leia antes de planejar ou alterar arquivo.
+Como um agente de código trabalha neste repositório e, depois, nos três repositórios de código. Leia antes de planejar ou alterar arquivo.
 
 ## 1. Ordem de leitura
 
@@ -33,7 +33,7 @@ Não assuma biblioteca instalada. `ARCHITECTURE.md` lista a stack alvo. Se o rep
 - Não use `--no-verify` nem force push.
 - App não chama fornecedor externo. Painel não chama banco nem Asaas no browser.
 - Não crie cor, ícone colorido fora do padrão, emoji ou string solta na UI. Ver `DESIGN_SYSTEM.md`.
-- A interface tem só quatro idiomas: Português (Brasil) `pt-BR`, Português (Portugal) `pt-PT`, English `en`, Español `es`. Não crie outro locale.
+- A interface tem só três idiomas: Português (Brasil) `pt-BR`, English `en`, Español `es`. Não crie outro locale.
 
 ## 4. Skills que existem aqui
 
@@ -62,7 +62,7 @@ Não há skill de Angular, Postgres, Kafka nem observabilidade neste repositóri
 
 1. Leia o arquivo de negócio da funcionalidade e a fronteira em `ARCHITECTURE.md`.
 2. Se a tarefa for não trivial, escreva o plano em `./plan/<slug>-plan.md` (veja `RULES.md`). Tarefa de documentação pode ir sem plano; diga isso no relatório.
-3. Implemente uma fatia vertical no repositório certo (app, API ou painel). Não misture os quatro num commit só para “adiantar”.
+3. Implemente uma fatia vertical no repositório certo (app, API ou painel). Não misture os três num commit só para “adiantar”.
 4. Rode o que `QA.md` já listar para aquele repositório.
 5. Se a decisão cruza fronteira (banco, auth, fila, fornecedor novo), grave ADR em `./adrs/`.
 6. Se a pessoa pediu commit, execute `/commit` do agente em uso (Cursor: `.cursor/commands/commit.md`; Claude: `.claude/commands/commit.md`). Sem esse pedido, não commite.

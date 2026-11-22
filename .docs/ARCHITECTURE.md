@@ -39,7 +39,7 @@ Versões abaixo são as escolhidas para o projeto. Nada disso está instalado ne
 
 - Flutter
 - Flutter Internationalization (`gen_l10n`)
-- Idiomas da interface, os únicos: Português (Brasil) `pt-BR`, Português (Portugal) `pt-PT`, English `en`, Español `es`
+- Idiomas da interface, os únicos: Português (Brasil) `pt-BR`, English `en`, Español `es`
 
 ### API (NestJS)
 
@@ -49,12 +49,12 @@ Versões abaixo são as escolhidas para o projeto. Nada disso está instalado ne
 - DDD e clean architecture
 - Vitest
 - Argon2id
-- i18next, com os mesmos quatro idiomas da interface (`pt-BR`, `pt-PT`, `en`, `es`)
+- i18next, com os mesmos três idiomas da interface (`pt-BR`, `en`, `es`)
 - Versão no caminho. A versão atual é `v1` (`/v1/...`). Rota de produto nova entra nessa versão. `GET /metrics` fica fora dela.
 
 ### Web de planos
 
-Site em que o viajante assina e gerencia o PRO (`WEB/`). Fala só com a API. Os textos usam os quatro idiomas da interface.
+Site em que o viajante assina e gerencia o PRO (`WEB/`). Fala só com a API. Os textos usam os três idiomas da interface.
 
 Framework: `A DEFINIR`.
 
@@ -65,7 +65,7 @@ Framework: `A DEFINIR`.
 - Vitest
 - NgRx
 - Signals
-- i18n, com os mesmos quatro idiomas da interface (`pt-BR`, `pt-PT`, `en`, `es`)
+- i18n, com os mesmos três idiomas da interface (`pt-BR`, `en`, `es`)
 - Playwright
 
 ### Infraestrutura
@@ -104,7 +104,7 @@ O app não chama esses serviços. Quem chama é a API.
 | --- | --- |
 | Google OAuth | Entrar com Google. A API valida o token. |
 | SMTP Hostinger (`smtp.hostinger.com`) | Código de verificação, recuperação de senha e convite por e-mail, no idioma da interface (`BUSINESS/35`) |
-| OpenAI API | Respostas da Maya no idioma da interface ativo (`pt-BR`, `pt-PT`, `en` ou `es`). Modelo, contexto e limite Free/PRO: `A DEFINIR` (`BUSINESS/27`) |
+| OpenAI API | Respostas da Maya no idioma da interface ativo (`pt-BR`, `en` ou `es`). Modelo, contexto e limite Free/PRO: `A DEFINIR` (`BUSINESS/27`) |
 | Google Places (find place, nearby, text search, details, photos) | Busca, ficha e fotos dos lugares |
 | Google Directions, Distance Matrix e Geocoding | Rota, tempo e distância entre paradas |
 | Google Maps JavaScript e Static Maps | Mapa incorporado e imagem estática de mapa |
@@ -112,7 +112,7 @@ O app não chama esses serviços. Quem chama é a API.
 | Frankfurter (`api.frankfurter.dev`) | Câmbio do dia para exibir valores na moeda escolhida |
 | ipapi.co | Localização usada como padrão de idioma, moeda e fuso |
 | Google Cloud Storage | Foto de perfil, mídias de avaliação e documentos |
-| Google Cloud Translation | Tradução de conteúdo dinâmico para um dos quatro idiomas da interface. As strings fixas ficam em `gen_l10n`, i18n e i18next; não passam por esta API |
+| Google Cloud Translation | Tradução de conteúdo dinâmico para um dos três idiomas da interface. As strings fixas ficam em `gen_l10n`, i18n e i18next; não passam por esta API |
 | Asaas (`api.asaas.com/v3`, sandbox `api-sandbox.asaas.com/v3`) | Cobrança do plano PRO no site de planos (`WEB/`). O app não cobra |
 | SerpAPI (`serpapi.com`) | Busca de imagens |
 | Pexels (`api.pexels.com/videos`) | Busca de vídeos |

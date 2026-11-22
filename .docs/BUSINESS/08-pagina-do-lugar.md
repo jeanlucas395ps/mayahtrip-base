@@ -4,7 +4,7 @@
 Mostrar tudo sobre um lugar (vídeos, informações, dicas) e levá-lo ao roteiro.
 
 ## Layout
-1. **Capa** 420 px: foto do lugar (ou cor + ícone 120 px a 30% se não houver foto); degradê de baixo `rgba(12,10,28,.92)` até transparente em 60%.
+1. **Capa** 420 px: foto do lugar; sem foto, **imagem genérica da categoria** (degradê da categoria + ícone 128 px branco a 32%, ver `07-busca.md`); degradê de baixo `rgba(12,10,28,.92)` até transparente em 60%.
    - Topo (52 px): voltar (botão vidro 44 px, branco 88% + desfoque 12 px) · **Salvar** (marcador; salvo = preenchido `#2B207F`) · **Compartilhar** (aviso “Link copiado”).
    - Base (20 px laterais, 22 px base): kicker lima “{categoria} · {cidade}”; nome editorial **50 px** branco; linha 13 px: estrela + nota + (avaliações) · “Aberto agora” em lima.
 2. Etiquetas: roxa “▶ N vídeos”, cinzas “Em N roteiros” e “{duração} em média”.

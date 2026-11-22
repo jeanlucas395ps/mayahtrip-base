@@ -1,11 +1,11 @@
 # Telas de referência
 
-Capturas do protótipo (`../index.html`) em **390 × 844 pt, densidade 2x (780 × 1688 px)**, geradas automaticamente com Playwright em 16 nov 2026. Servem de gabarito visual para o app Flutter.
+Capturas do protótipo (`../index.html`) em **390 × 844 pt, densidade 2x (780 × 1688 px)**, geradas automaticamente com Playwright (última atualização: 22 nov 2026). Servem de gabarito visual para o app Flutter.
 
 - `claro/` — modo claro · `noturno/` — modo noturno (mesmos nomes de arquivo).
 - Prefixo numérico = funcionalidade em `../../BUSINESS/NN-*.md`.
 - Sufixo `-parteN` = a mesma tela rolada (continuação para baixo).
-- Avisos temporários (toasts) foram removidos das capturas; os dados são os do protótipo.
+- Avisos temporários (toasts) foram removidos das capturas, exceto onde o aviso faz parte do estado (ex.: parada removida); os dados são os do protótipo.
 - Hora do sistema na captura: tarde (saudação “Boa tarde”).
 
 ## Índice
@@ -57,6 +57,19 @@ Capturas do protótipo (`../index.html`) em **390 × 844 pt, densidade 2x (780 �
 ### 07 — [`07-busca.md`](../../BUSINESS/07-busca.md)
 
 - `07-busca.png` — [claro](claro/07-busca.png) · [noturno](noturno/07-busca.png)
+- `07-busca-parte2.png` — [claro](claro/07-busca-parte2.png) · [noturno](noturno/07-busca-parte2.png)
+- `07-busca-parte3.png` — [claro](claro/07-busca-parte3.png) · [noturno](noturno/07-busca-parte3.png)
+- `07-busca-parte4.png` — [claro](claro/07-busca-parte4.png) · [noturno](noturno/07-busca-parte4.png)
+- `07-busca-parte5.png` — [claro](claro/07-busca-parte5.png) · [noturno](noturno/07-busca-parte5.png)
+- `07-busca-parte6.png` — [claro](claro/07-busca-parte6.png) · [noturno](noturno/07-busca-parte6.png)
+- `07-busca-categorias-sem-foto.png` — [claro](claro/07-busca-categorias-sem-foto.png) · [noturno](noturno/07-busca-categorias-sem-foto.png)
+
+### 08 — [`08-pagina-do-lugar.md`](../../BUSINESS/08-pagina-do-lugar.md)
+
+- `08-pagina-do-lugar-categoria-generica.png` — [claro](claro/08-pagina-do-lugar-categoria-generica.png) · [noturno](noturno/08-pagina-do-lugar-categoria-generica.png)
+
+### 07 — [`07-busca.md`](../../BUSINESS/07-busca.md)
+
 - `07-busca-resultado.png` — [claro](claro/07-busca-resultado.png) · [noturno](noturno/07-busca-resultado.png)
 - `07-busca-sem-resultado.png` — [claro](claro/07-busca-sem-resultado.png) · [noturno](noturno/07-busca-sem-resultado.png)
 

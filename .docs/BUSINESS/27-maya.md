@@ -28,7 +28,7 @@ A Maya **tira dúvidas e sugere atalhos**. Ela **não altera dados** (não cria 
 Todos os atalhos apenas **abrem** a tela; a ação é concluída pelo usuário.
 
 ## Idioma
-A Maya responde no idioma da interface ativo, e só nele: Português (Brasil) `pt-BR`, Português (Portugal) `pt-PT`, English `en` ou Español `es`. Perguntas rápidas, primeira mensagem e atalhos seguem o mesmo idioma.
+A Maya responde no idioma da interface ativo, e só nele: Português (Brasil) `pt-BR`, English `en` ou Español `es`. Perguntas rápidas, primeira mensagem e atalhos seguem o mesmo idioma.
 
 ## A DEFINIR
 - Base de conhecimento e contexto da viagem usado nas respostas.

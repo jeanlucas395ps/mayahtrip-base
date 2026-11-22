@@ -24,7 +24,7 @@ O app público precisa desta tela idêntica ao protótipo antes de qualquer outr
 
 ## 3. Objetivo e resultado observável
 
-Folha Idioma e moeda e o efeito nos valores já exibidos. Não cria locale além dos quatro.
+Folha Idioma e moeda e o efeito nos valores já exibidos. Não cria locale além dos três.
 
 ## 4. Usuários e permissões
 
@@ -38,7 +38,7 @@ Folha Idioma e moeda e o efeito nos valores já exibidos. Não cria locale além
 
 ### 5.1 Dentro do escopo
 
-- Folha Idioma e moeda e o efeito nos valores já exibidos. Não cria locale além dos quatro.
+- Folha Idioma e moeda e o efeito nos valores já exibidos. Não cria locale além dos três.
 - Flutter em `mayahtrip-app`, com os dados mocados do protótipo.
 - Reutilizar tokens, fontes e movimento definidos na spec `abertura`, sem redefini-los.
 
@@ -51,7 +51,7 @@ Folha Idioma e moeda e o efeito nos valores já exibidos. Não cria locale além
 
 ## 6. Comportamento esperado
 
-Recorte: Folha Idioma e moeda e o efeito nos valores já exibidos. Não cria locale além dos quatro.
+Recorte: Folha Idioma e moeda e o efeito nos valores já exibidos. Não cria locale além dos três.
 
 O texto abaixo é a regra desta fatia. Medida, tempo e cor citados são critério visual. Menção a uma tela de outra spec é só navegação: o destino pertence à spec daquele slug.
 
@@ -59,14 +59,14 @@ O texto abaixo é a regra desta fatia. Medida, tempo e cor citados são critéri
 - **Idioma e moeda padrão vêm do lugar onde o usuário está.**
 - A opção padrão, enquanto o usuário não escolhe nada, é **“Minha localização”** para os dois.
 - Se o usuário escolher um idioma ou moeda, **a escolha do perfil sempre é respeitada**, mesmo que ele mude de país.
-- Referência do protótipo: usuário em Lisboa, Portugal → Português (Portugal) e Euro (€).
+- Referência do protótipo: usuário em Lisboa, Portugal → Português (Brasil) e Euro (€).
 
 ## Acesso
 Perfil → Configurações → **Idioma e moeda** (à direita: “Minha localização” ou “Personalizado”).
 
 ## Folha alta
 - Cabeçalho “Idioma e moeda” / “Por padrão usamos sua localização: {cidade}, {país}”.
-- **IDIOMA** (cartão, fundo da tela): Minha localização (“{idioma da localização}”) e, em seguida, só estes quatro: Português (Brasil), Português (Portugal), English, Español. Seleção com marcador redondo 24 px.
+- **IDIOMA** (cartão, fundo da tela): Minha localização (“{idioma da localização}”) e, em seguida, só estes três: Português (Brasil), English, Español. Seleção com marcador redondo 24 px.
 - **MOEDA DE EXIBIÇÃO**: Minha localização (“{moeda local}”) · Euro (€) · Real (R$) · Dólar (US$) · Libra (£).
 - Nota 12 px: “Fusos horários são mostrados em relação à sua localização. Gastos em outras moedas são convertidos pelo câmbio do dia.”
 - Avisos: “Idioma: minha localização” / “Idioma atualizado”; “Valores exibidos em {moeda}”.
@@ -76,26 +76,25 @@ Perfil → Configurações → **Idioma e moeda** (à direita: “Minha localiza
 2. Novo gasto e lista de compras começam na moeda de exibição.
 3. Fuso nas informações da viagem é relativo à localização atual (“+1h”, “Mesmo horário de Lisboa (sua localização)”).
 4. O formato numérico segue o idioma da interface e a moeda de exibição.
-   - Português (Brasil) e Português (Portugal): milhar “.”, decimal “,” (1.234,56).
+   - Português (Brasil): milhar “.”, decimal “,” (1.234,56).
    - English: milhar “,”, decimal “.” (1,234.56).
    - Español: milhar “.”, decimal “,” (1.234,56).
 
 ## Idiomas da interface
 
-A interface inteira (app, API nas mensagens ao usuário e painel) existe só nestes quatro idiomas. Não há outro locale.
+A interface inteira (app, API nas mensagens ao usuário e painel) existe só nestes três idiomas. Não há outro locale.
 
 | Idioma | Código | “Minha localização” quando o país é |
 | --- | --- | --- |
 | Português (Brasil) | `pt-BR` | Brasil. Também é o idioma quando a localização não está disponível |
-| Português (Portugal) | `pt-PT` | Portugal |
 | English | `en` | EUA, Reino Unido, Canadá, Austrália |
 | Español | `es` | Espanha, México, Argentina, Colômbia |
 
-“Minha localização” escolhe um destes quatro. País que não está na tabela usa Português (Brasil). A escolha explícita no perfil substitui a localização e também é um destes quatro.
+“Minha localização” escolhe um destes três. País que não está na tabela usa Português (Brasil). A escolha explícita no perfil substitui a localização e também é um destes três.
 
 Sem permissão de localização: idioma Português (Brasil) e moeda Real (R$).
 
-E-mail transacional (verificação, senha, convite) sai no idioma da interface de quem recebe. Se essa pessoa ainda não tem conta, o e-mail usa o idioma de quem enviou. A Maya responde no mesmo idioma da interface ativa. Nenhum desses textos existe fora dos quatro idiomas.
+E-mail transacional (verificação, senha, convite) sai no idioma da interface de quem recebe. Se essa pessoa ainda não tem conta, o e-mail usa o idioma de quem enviou. A Maya responde no mesmo idioma da interface ativa. Nenhum desses textos existe fora dos três idiomas.
 
 Câmbio do dia: `api.frankfurter.dev`.
 
@@ -123,10 +122,10 @@ Estados desta fatia:
 
 ## 7. Critérios de aceite
 
-- [ ] **AC-1** — Dado a folha, quando ela abre sem escolha prévia, então Idioma e Moeda estão em Minha localização e a lista de idiomas tem só Português (Brasil), Português (Portugal), English e Español; verificado por inspeção.
+- [ ] **AC-1** — Dado a folha, quando ela abre sem escolha prévia, então Idioma e Moeda estão em Minha localização e a lista de idiomas tem só Português (Brasil), English e Español; verificado por inspeção.
 - [ ] **AC-2** — Dado uma escolha explícita, quando a localização do aparelho muda, então a escolha do perfil permanece; verificado por teste de widget.
 - [ ] **AC-3** — Dado país fora da tabela ou localização indisponível, quando a opção é Minha localização, então o idioma é pt-BR; verificado por teste de widget.
-- [ ] **AC-4** — Dado pt-BR, pt-PT ou es, quando um valor é exibido, então o formato é 1.234,56; dado en, então 1,234.56; verificado por teste de widget.
+- [ ] **AC-4** — Dado pt-BR ou es, quando um valor é exibido, então o formato é 1.234,56; dado en, então 1,234.56; verificado por teste de widget.
 - [ ] **AC-5** — Dado a moeda de exibição, quando um gasto foi lançado em outra moeda, então a tela mostra o valor convertido e o lançamento guarda a moeda original; verificado por teste de widget.
 - [ ] **AC-6** — Dado o frame 390×844 e os dados mocados do protótipo, quando esta tela está visível, então alinhamento, espaçamento, tipografia e cor coincidem com `.docs/prototype` e com `35-idioma-e-moeda.md`; verificado por inspeção lado a lado.
 - [ ] **AC-7** — Dado reduzir movimento ativo no aparelho, quando esta tela anima, então as durações caem para cerca de 0 ms; verificado por inspeção.

@@ -194,7 +194,7 @@ CREATE TABLE identity.user_preferences (
   timezone varchar(60),
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT user_preferences_locale_check CHECK (locale IN ('pt-BR', 'pt-PT', 'en', 'es'))
+  CONSTRAINT user_preferences_locale_check CHECK (locale IN ('pt-BR', 'en', 'es'))
 );
 
 COMMENT ON TABLE identity.user_preferences IS
@@ -331,7 +331,7 @@ CREATE TABLE geography.geographic_aliases (
   entity_id uuid NOT NULL,
   alias varchar(200) NOT NULL,
   locale varchar(10),
-  CONSTRAINT geographic_aliases_locale_check CHECK (locale IS NULL OR locale IN ('pt-BR', 'pt-PT', 'en', 'es'))
+  CONSTRAINT geographic_aliases_locale_check CHECK (locale IS NULL OR locale IN ('pt-BR', 'en', 'es'))
 );
 
 CREATE TABLE geography.geographic_translations (
@@ -341,7 +341,7 @@ CREATE TABLE geography.geographic_translations (
   locale varchar(10) NOT NULL,
   translated_name varchar(200) NOT NULL,
   CONSTRAINT geographic_translations_unique UNIQUE (entity_type, entity_id, locale),
-  CONSTRAINT geographic_translations_locale_check CHECK (locale IN ('pt-BR', 'pt-PT', 'en', 'es'))
+  CONSTRAINT geographic_translations_locale_check CHECK (locale IN ('pt-BR', 'en', 'es'))
 );
 
 ALTER TABLE identity.user_profiles
@@ -370,7 +370,7 @@ CREATE TABLE catalog.place_category_translations (
   locale varchar(10) NOT NULL,
   name varchar(120) NOT NULL,
   CONSTRAINT place_category_translations_unique UNIQUE (category_id, locale),
-  CONSTRAINT place_category_translations_locale_check CHECK (locale IN ('pt-BR', 'pt-PT', 'en', 'es'))
+  CONSTRAINT place_category_translations_locale_check CHECK (locale IN ('pt-BR', 'en', 'es'))
 );
 
 CREATE TABLE catalog.places (
@@ -398,7 +398,7 @@ CREATE TABLE catalog.place_translations (
   name varchar(255),
   description text,
   CONSTRAINT place_translations_unique UNIQUE (place_id, locale),
-  CONSTRAINT place_translations_locale_check CHECK (locale IN ('pt-BR', 'pt-PT', 'en', 'es'))
+  CONSTRAINT place_translations_locale_check CHECK (locale IN ('pt-BR', 'en', 'es'))
 );
 
 CREATE TABLE catalog.place_category_relations (
@@ -1182,7 +1182,7 @@ CREATE TABLE notification.notification_templates (
   body_template text,
   is_active boolean NOT NULL DEFAULT true,
   CONSTRAINT notification_templates_unique UNIQUE (event_type, locale, channel),
-  CONSTRAINT notification_templates_locale_check CHECK (locale IN ('pt-BR', 'pt-PT', 'en', 'es')),
+  CONSTRAINT notification_templates_locale_check CHECK (locale IN ('pt-BR', 'en', 'es')),
   CONSTRAINT notification_templates_channel_check CHECK (channel IN ('in_app', 'push', 'email'))
 );
 
@@ -1258,7 +1258,7 @@ CREATE TABLE subscription.plan_translations (
   name varchar(120),
   description text,
   CONSTRAINT plan_translations_unique UNIQUE (plan_id, locale),
-  CONSTRAINT plan_translations_locale_check CHECK (locale IN ('pt-BR', 'pt-PT', 'en', 'es'))
+  CONSTRAINT plan_translations_locale_check CHECK (locale IN ('pt-BR', 'en', 'es'))
 );
 
 CREATE TABLE subscription.plan_features (
