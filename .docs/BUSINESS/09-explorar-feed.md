@@ -13,7 +13,7 @@ Pílulas de 36 px, raio 18 px, 14 px: **Seguindo · Para você (padrão) · Pró
 | Aba | Conteúdo |
 | --- | --- |
 | Seguindo | Posts de pessoas que o usuário segue |
-| Para você | Todos (algoritmo `A DEFINIR`) |
+| Para você | Ranking por buscas, viagens atuais/próximas/passadas e gostos (curtidas/salvos/paradas) — ADR 0002 / 0041 |
 | Próximas viagens | Posts de cidades das viagens futuras do usuário, ordenados pela viagem mais próxima. Selo `#15122E`/lima no topo: “🧳 Para sua viagem · {viagem} em N dias” |
 | Salvos | Lugares salvos pelo usuário |
 
@@ -42,4 +42,3 @@ Trocar de aba volta ao primeiro post. Posts de pessoas **bloqueadas ou silenciad
 ## A DEFINIR
 - Duração real por vídeo (o anel de 9 s é do protótipo com fotos; para vídeo, sugerido: duração do vídeo).
 - Som (ligado/desligado por padrão).
-- Algoritmo do “Para você”.

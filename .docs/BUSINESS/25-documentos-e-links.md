@@ -16,6 +16,12 @@
 2. Só **Dono** e **Viajante supremo** veem a aba Docs; Viajante experiente e Assistente júnior **não veem documentos**.
 3. Documentos pessoais (ex.: passaporte) podem vir de “Meus documentos” do perfil (“De Meus documentos · vence em 2031”). Tela “Meus documentos”: `A DEFINIR`.
 
+## Visibilidade e ACL (grill 0003)
+- Qualquer participante pode fazer upload; máx. **10 docs / usuário / viagem**.
+- No upload: pergunta se todos veem · padrão **não** (privado).
+- Privado: só o autor vê e apaga.
+- Compartilhado: todos veem; apagam autor, dono ou viajante supremo.
+
 ## A DEFINIR
 - Adicionar/editar/remover links.
 - Excluir documento.

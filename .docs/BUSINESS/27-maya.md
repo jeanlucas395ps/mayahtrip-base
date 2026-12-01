@@ -30,7 +30,7 @@ Todos os atalhos apenas **abrem** a tela; a ação é concluída pelo usuário.
 ## Idioma
 A Maya responde no idioma da interface ativo, e só nele: Português (Brasil) `pt-BR`, English `en` ou Español `es`. Perguntas rápidas, primeira mensagem e atalhos seguem o mesmo idioma.
 
-## A DEFINIR
-- Base de conhecimento e contexto da viagem usado nas respostas.
-- Histórico da conversa entre sessões.
-- Limites de uso (plano Free x PRO).
+## Decisões fechadas (ADR base 0002 / backend 0040)
+- **Contexto**: com viagem aberta, a Maya recebe título, datas, destinos e paradas do roteiro (só leitura).
+- **Histórico**: por viagem, com **várias sessões** por viagem; sem viagem, conversa global.
+- **Limites**: Free e PRO via `MAYA_FREE_DAILY_LIMIT` / `MAYA_PRO_DAILY_LIMIT` (padrão 20 / 1000 mensagens/dia).

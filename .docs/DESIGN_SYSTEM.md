@@ -58,5 +58,8 @@ Mapeamento: `ThemeExtension` próprio (cores) e fontes empacotadas como assets �
 - Mapa real (claro e noturno).
 - Fonte grande do sistema.
 - Tablet e largura menor que 360 px.
-- Ilustração de estado vazio além do ícone.
 - Ícone do app e splash nativa.
+
+## Decisões já fechadas
+
+- **Ilustração de estado vazio além do ícone** (2026-11-28): fechado — painel ganhou 5 ilustrações SVG customizadas na paleta da marca (roxo `#2B207F`, lima `#C9FF27`), em `mayahtrip-panel/public/illustrations/{viagem,pessoas,conteudo,atividade,generico}.svg`. `EmptyState` escolhe a ilustração automaticamente a partir do nome do ícone já passado (`ILUSTRACAO_POR_ICONE` em `empty-state.ts`) — nenhum call-site precisou mudar. Reservado só para estado vazio (Operate: marca vive em detalhe preciso, não decoração grande na tela de trabalho) — não usar no topo/hero de telas funcionais como o dashboard.

@@ -56,7 +56,7 @@ Fluxos:
 2. Notificação (central do app e push, juntas).
 3. Ingestão de conteúdo.
 
-Nome de tópico, contrato do evento e parâmetro de retentativa: `A DEFINIR`.
+Tópicos e contrato mínimo: `adrs/0002-prod-ready-decisoes-engenharia.md` (`notification.trip_invite`, `catalog.place_upsert`, `itinerary.generation_requested`, `notification.delivery_push`).
 
 Confiabilidade exigida, sem número inventado:
 
@@ -592,7 +592,6 @@ Não implementar por suposição.
 
 | Tema | O que falta |
 | --- | --- |
-| Busca de lugar | Catálogo MayahTrip ou chamada ao vivo ao Google Places |
 | Republicação | Quais fontes autorizam guardar e exibir o arquivo |
 | Geografia | Quem mantém continentes, países, regiões e cidades, e se o painel edita |
 | Vários lugares na publicação | Se um post cita mais de um lugar, cidade ou país |
@@ -600,7 +599,6 @@ Não implementar por suposição.
 | Perfil | Perfil privado e pedido de follow |
 | Mídia | Retenção, exclusão, quantidade, tamanho e duração |
 | Tradução de conteúdo de usuário | Se passa por Google Cloud Translation |
-| Feed | Algoritmo “Para você” |
 | Gastos | Regra da divisão desigual |
 | Participante | O que fica visível depois da saída |
 | Convite | Convidar e remover para supremo e experiente. Confirmação de remoção. Convite pendente. Link. Transferir posse |
@@ -609,14 +607,11 @@ Não implementar por suposição.
 | Câmbio | Por quanto tempo a taxa fica gravada e quando atualiza. A fonte já é Frankfurter |
 | Visitados | A barra por continente. A marca manual e a viagem passada já gravam `user_visited_*` |
 | Denúncia | Prazo máximo e retorno além da notificação já fechada |
-| Push | Provedor |
 | Notificação | Preferência por tipo. Hoje o usuário recebe todas, nos dois canais |
-| Maya | Modelo, contexto e limite Free/PRO |
 | Handoff | Duração do código. A spec propõe 60 segundos |
 | Papéis do painel | Matriz de permissão. Os sete nomes estão previstos. O efeito hoje é um papel só |
-| Kafka | Nome dos tópicos, contrato dos eventos, números de retentativa e de concorrência |
-| Rate limit | Número, janela, chave e onde o contador mora |
-| Redis além da revogação | O que entra em cache, quando a feature existir |
-| Web | Framework do site e endereço público |
-| Mapa desenhado do roteiro | Fornecedor, se deixar de ser a integração Google já nomeada |
+| Redis além da revogação | Rate limit multi-réplica e cache de feature; revogação JWT já usa Redis |
+| Web | Endereço público por ambiente (framework: Angular) |
 | Recurso de moderação | Se existe appeal |
+
+Fechados em `adrs/0002-prod-ready-decisoes-engenharia.md`: busca Places, feed “Para você”, Maya (modelo/contexto/cotas/sessões), push FCM, Kafka (tópicos/contrato), rate limit, mapa via `url_launcher`, storage GCS/`UPLOADS_DIR`.

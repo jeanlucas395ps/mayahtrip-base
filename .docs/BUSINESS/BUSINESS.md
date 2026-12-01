@@ -216,4 +216,3 @@ Detalhes de cada tela: arquivos numerados. Modo noturno: `33-aparencia.md`.
 - Permissões de convidar/remover para “Viajante supremo” e “Viajante experiente”.
 - Limites de mídia por avaliação (quantidade, tamanho, duração de vídeo).
 - Política de moderação de denúncias (prazo, retorno ao denunciante).
-- Ordenação “Para você” do feed (algoritmo).

@@ -1,7 +1,9 @@
 # 12 — Avaliar parada (publicar)
 
 ## Objetivo
-O usuário pode **avaliar qualquer parada** publicando **1 ou mais fotos ou vídeos**, uma **nota** e uma **legenda**. A avaliação vira uma publicação no perfil e alimenta a página do lugar e o feed.
+O usuário pode **avaliar qualquer parada** publicando **1 ou mais fotos ou vídeos** (máx. 10, UX estilo Instagram), uma **nota** e uma **legenda** (opcional). A avaliação vira publicação **pública** no perfil e alimenta a página do lugar e o feed.
+
+Ao publicar: se a parada ainda não está “feita”, perguntar “Marcar como feita?” (padrão sim). Se já estiver feita, não perguntar.
 
 ## Onde abre
 - Detalhe da parada → botão **★ Avaliar esta parada**.
@@ -28,8 +30,11 @@ O usuário pode **avaliar qualquer parada** publicando **1 ou mais fotos ou víd
 4. Convidado → convite “Crie sua conta para avaliar paradas”.
 5. Avaliar não depende de a parada estar marcada como feita.
 
+## Fechado (grill 0003)
+- Máx. **10 mídias**; foto e/ou vídeo; sempre pública; pergunta “feita?” só se ainda não estiver.
+
 ## A DEFINIR
-- Máximo de mídias por avaliação, tamanho máximo e duração máxima de vídeo.
+- Tamanho máximo e duração máxima de vídeo (API hoje: 50 MB vídeo / 10 MB foto).
 - Reordenar mídias / escolher outra capa.
 - Moderação antes de publicar.
 - Se uma nova avaliação do mesmo lugar substitui ou soma à anterior.
