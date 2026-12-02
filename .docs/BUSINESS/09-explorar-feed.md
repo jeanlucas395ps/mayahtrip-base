@@ -39,6 +39,7 @@ Trocar de aba volta ao primeiro post. Posts de pessoas **bloqueadas ou silenciad
 3. Curtir, salvar e seguir exigem conta (convidado → convite).
 4. Aba vazia: tela `#120F2A` com ícone de marcador 28 px (bloco 64 px), título editorial 32 px “Nada salvo ainda” (Salvos) ou “Nada por aqui” (outras), texto explicativo e botão lima **Ver Para você**.
 5. **Leitura pública (Jean, 02/12/2026 10:58):** todo review/post é **público** para leitura sem token (somente leitura, paginada). O convidado vê a aba **Para você** (feed global, sem personalização por conta) e o bloco **Em alta na semana** do Início (`05`). Abas **Seguindo**, **Próximas viagens** e **Salvos** continuam a exigir conta (ou ficam vazias / pedem conta — comportamento de UI na spec de app). Comentar também exige conta.
+6. **Views e «Em alta» (Jean, 02/12/2026 11:44):** a plataforma **regista views** de cada review/post (idempotentes; regra técnica em KAN-147). O ranking «Em alta» combina likes + comentários + views na janela de 7 dias; convidado vê ranking da **plataforma**; logado vê «perto de mim» (GPS). Fallback para a semana anterior se a actual estiver vazia; secção oculta se ambos vazios. Detalhe em `05-inicio.md` e spec `133-kan-147-views-em-alta-semanal.md`.
 
 ## A DEFINIR
 - Duração real por vídeo (o anel de 9 s é do protótipo com fotos; para vídeo, sugerido: duração do vídeo).

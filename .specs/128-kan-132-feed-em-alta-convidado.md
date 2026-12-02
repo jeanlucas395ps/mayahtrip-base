@@ -3,11 +3,11 @@
 - Slug: `kan-132-feed-em-alta-convidado`
 - Status: `rascunho`
 - Data: 2026-12-02
-- Última atualização: 2026-12-02 (decisão Jean: posts públicos; Em alta = likes OU comentários OU views / 7 dias)
+- Última atualização: 2026-12-02 (Jean 11:44: Em alta guest = plataforma; fallback semana anterior; secção oculta se vazio — detalhe em KAN-147)
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/04-modo-convidado.md`, `.docs/BUSINESS/05-inicio.md` (Em alta; GPS), `.docs/BUSINESS/09-explorar-feed.md`, `.docs/PRD.md` §2, `.docs/QA.md`, `.docs/DESIGN.md` (cartões 236×330)
-- Specs relacionadas: depende de `kan-119-feed-publico-convidado` (KAN-119); irmãs: `kan-127-maya-convidado`, `kan-129-catalogo-lugares-hml`
+- Specs relacionadas: depende de `kan-119-feed-publico-convidado` (KAN-119); evolução views/ranking `kan-147-views-em-alta-semanal` (KAN-147; prevalece onde conflitar); irmãs: `kan-127-maya-convidado`, `kan-129-catalogo-lugares-hml`
 - ADRs relacionados: nenhum
 - Issue: [KAN-132](https://mayahtripdev.atlassian.net/browse/KAN-132) · épico [KAN-7](https://mayahtripdev.atlassian.net/browse/KAN-7)
 - Dependência: [KAN-119](https://mayahtripdev.atlassian.net/browse/KAN-119) / spec `127-kan-119-feed-publico-convidado.md` (endpoint público)
@@ -61,11 +61,11 @@ Como convidado, Explorar e Início mostram cartões de vídeo em «Para você» 
 ## 6. Comportamento esperado
 
 1. Convidado em `web.mayahtrip.com` → «Explorar como convidado».
-2. **Início:** bloco «Em alta na semana» chama a leitura pública de «Em alta» (7 dias; likes OU comentários OU views — Jean) e mostra cartões quando houver dados; **não** exige GPS para este bloco global.
+2. **Início:** bloco «Em alta na semana» chama a leitura pública de «Em alta» (**Jean 11:44:** ranking da **plataforma** para convidado; 7 dias; likes + comentários + views; fallback semana anterior no backend — KAN-147) e mostra cartões quando houver dados; **não** usa GPS para convidado.
 3. **Explorar:** aba «Para você» chama `GET /v1/feed?aba=para-voce` (ou contrato equivalente da KAN-119) **sem** Authorization e mostra posts.
 4. Toque em **Curtir** → folha «Crie sua conta para curtir e seguir viajantes» (BUSINESS/04); idem salvar/seguir conforme tabela existente.
 5. Se a API pública falhar (rede): estado de erro recuperável distinto do vazio «Ative o GPS».
-6. Se a API devolver lista vazia legítima: estado vazio de BUSINESS/09 («Nada por aqui»), **não** «Ative o GPS».
+6. Se a API devolver lista vazia (nem semana actual nem anterior): **ocultar a secção «Em alta na semana»** no Início (Jean 11:44 / KAN-147) — **não** «Ative o GPS» nem o vazio «Nada por aqui» neste bloco. (O vazio «Nada por aqui» de BUSINESS/09 continua a aplicar-se às abas do Explorar quando legítimo.)
 
 ## 7. Critérios de aceite
 
@@ -89,8 +89,8 @@ Como convidado, Explorar e Início mostram cartões de vídeo em «Para você» 
 
 | ID  | Tipo     | Descrição | Dono | Validação |
 | --- | -------- | --------- | ---- | --------- |
-| D-1 | decisão | Leitura pública de posts/reviews e «Em alta» (likes OU comentários OU views, 7 dias) — Jean 02/12/2026 10:58; contrato na KAN-119. | Jean | BUSINESS/05, 09; AC-O1 |
-| D-2 | decisão | «Ative o GPS» só quando a falta de GPS for a causa real do vazio; no web/guest com feed público global, não usar essa copy. | issue KAN-132 + produto | print Início guest |
+| D-1 | decisão | Leitura pública de posts/reviews e «Em alta» (likes + comentários + views, 7 dias; guest = plataforma; fallback semana anterior; secção oculta se vazio) — Jean 02/12/2026 **11:44** (atualiza 10:58); contrato KAN-119 + KAN-147. | Jean | BUSINESS/05, 09; AC-O1; KAN-147 |
+| D-2 | decisão | «Ative o GPS» só quando o utilizador está **logado** e a falta de GPS for a causa real do vazio; convidado nunca usa GPS para «Em alta». | issue KAN-132 + Jean 11:44 | print Início guest |
 | P-1 | premissa | KAN-119 entregue em staging antes de validar AC-O1 ponta a ponta. | api | curl 200 sem token |
 | P-2 | premissa | Cartões 236×330 e layout de Em alta seguem BUSINESS/05 / DESIGN existentes (sem inventar tokens). | design | inspeção visual |
 
@@ -126,7 +126,7 @@ Como convidado, Explorar e Início mostram cartões de vídeo em «Para você» 
 
 | Pergunta | Bloqueante? | Dono | Prazo |
 | -------- | ----------- | ---- | ----- |
-| Existe bloco «perto» separado de «Em alta na semana» que ainda dependa de GPS, ou era só copy errada no vazio? | não | produto / QA | refine-spec |
+| Logado: «perto de mim» (GPS) vs. bloco «Em alta na semana» — Jean 11:44 confirma GPS só para logado; detalhe de UI autenticada fora do núcleo guest desta spec (KAN-147). | não | produto / QA | KAN-147 / refine-spec |
 | Abas Seguindo/Salvos no guest: estado vazio BUSINESS/09 ou abrir folha de conta ao entrar na aba? | não | produto | se o QA reabrir |
 | Copy do subtítulo «Os mais curtidos…» actualiza nesta task de app ou noutro ticket de ARB? | não | copy | alinhamento BUSINESS/05 |
 

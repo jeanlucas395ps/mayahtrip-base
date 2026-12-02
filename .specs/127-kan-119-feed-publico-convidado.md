@@ -3,11 +3,11 @@
 - Slug: `kan-119-feed-publico-convidado`
 - Status: `rascunho`
 - Data: 2026-12-02
-- Última atualização: 2026-12-02 (decisão Jean: posts/reviews públicos; «Em alta» = likes OU comentários OU views na semana)
+- Última atualização: 2026-12-02 (Jean 11:44: views registadas; «Em alta» = likes+comentários+views / 7d; guest=plataforma; fallback semana anterior — detalhe em KAN-147)
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-backend`
 - Docs relacionados: `.docs/BUSINESS/04-modo-convidado.md`, `.docs/BUSINESS/05-inicio.md` (Em alta), `.docs/BUSINESS/09-explorar-feed.md`, `.docs/PRD.md` §2 (Visitante), `.docs/QA.md`
-- Specs relacionadas: irmã app `kan-132-feed-em-alta-convidado` (consome este contrato); irmãs desta fila: `kan-127-maya-convidado`, `kan-129-catalogo-lugares-hml`
+- Specs relacionadas: irmã app `kan-132-feed-em-alta-convidado` (consome este contrato); evolução views/ranking `kan-147-views-em-alta-semanal` (KAN-147; prevalece onde conflitar); irmãs desta fila: `kan-127-maya-convidado`, `kan-129-catalogo-lugares-hml`
 - ADRs relacionados: nenhum (ranking «Para você» heurístico já em ADR 0002 — não redefine ML)
 - Issue: [KAN-119](https://mayahtripdev.atlassian.net/browse/KAN-119) · épico [KAN-7](https://mayahtripdev.atlassian.net/browse/KAN-7)
 - Dependência: nenhuma (a task de app KAN-132 depende desta)
@@ -64,7 +64,7 @@ Sem `Authorization`: `GET /v1/feed?aba=para-voce` (e leitura de «Em alta») dev
 
 1. **Decisão Jean (02/12/2026 10:58):** todo review/post é **público** para leitura (sem token); curtir/salvar/seguir/comentar exigem conta.
 2. `GET /v1/feed?aba=para-voce` **sem** `Authorization` → **200**, lista paginada de publicações públicas (feed global / sem personalização por `contaId`).
-3. Leitura de **«Em alta na semana»**: conteúdo com muitos **likes OU comentários OU views** na janela dos **últimos 7 dias** (sempre semanal). Exposição via o contrato de feed/ranking que a API já tiver (ou query/aba dedicada se já existir no módulo comunidade); se não houver rota nomeada, a implementação escolhe o caminho mínimo compatível com o app (documentar no PR de API) — ver D-3.
+3. Leitura de **«Em alta na semana»**: ranking na janela dos **últimos 7 dias** (sempre semanal) combinando **likes + comentários + views**. **Jean 02/12/2026 11:44 (prevalece):** sem token = ranking da **plataforma** (não GPS); se a semana actual estiver vazia, fallback para a **semana anterior**; lista vazia se ambos vazios (o app oculta a secção — KAN-147 / KAN-132). Registo de views e fórmula de score: **KAN-147** (esta spec só garante leitura pública do ranking; D-3 abaixo fica **superseded** pela proposta da KAN-147). Exposição via o contrato de feed/ranking que a API já tiver (ou query/aba dedicada); se não houver rota nomeada, a implementação escolhe o caminho mínimo compatível com o app (documentar no PR de API).
 4. `POST /v1/posts/{id}/likes` (e outras escritas) **sem** token → **401**.
 5. Resposta pública: paginação `page` / `pageSize` com **limite máximo** (AC-D1).
 6. Conteúdo removido/moderado não entra (já BUSINESS painel); posts de bloqueados só relevam com sessão — anónimo vê o feed público global.
@@ -94,8 +94,8 @@ Sem `Authorization`: `GET /v1/feed?aba=para-voce` (e leitura de «Em alta») dev
 | ID  | Tipo     | Descrição | Dono | Validação |
 | --- | -------- | --------- | ---- | --------- |
 | D-1 | decisão | Todo review e post é **público** (leitura sem token, só leitura, paginada). Curtir/salvar/seguir/comentar exigem conta. | Jean (produto), 02/12/2026 10:58 | AC-O1 / AC-O2; BUSINESS/09 |
-| D-2 | decisão | «Em alta» = muitos **likes OU comentários OU views** na **semana** (últimos 7 dias). | Jean (produto), 02/12/2026 10:58 | BUSINESS/05; curl Em alta |
-| D-3 | decisão técnica a confirmar | O base **não** define fórmula de ranking nem limiares. Proposta mínima: ordenar pelo **maior** entre likes, comentários e views **da janela de 7 dias** (score = `max(likes_7d, comments_7d, views_7d)`), desempate por `updatedAt`/`createdAt` desc. | Developer / produto | confirmar no refine-spec ou PR API |
+| D-2 | decisão | «Em alta» combina **likes + comentários + views** na **semana** (últimos 7 dias). Convidado = ranking da plataforma; logado = perto de mim (GPS); fallback semana anterior; secção oculta se vazio. | Jean (produto), 02/12/2026 **11:44** (atualiza 10:58) | BUSINESS/05; KAN-147 |
+| D-3 | decisão técnica **superseded** | A proposta `max(likes_7d, comments_7d, views_7d)` desta spec fica **substituída** pela soma simples da KAN-147 (`score = likes_7d + comments_7d + views_7d`, desempate por data). Manter só como histórico. | Developer / produto | ver D-* da `133-kan-147-views-em-alta-semanal` |
 | P-1 | premissa | Guard opcional (token válido personaliza; ausente = feed global) é caminho sugerido; implementação escolhe o padrão Nest já usado noutras rotas públicas. | api | code review |
 | P-2 | premissa | AC-O3 só passa após KAN-132 consumir o endpoint; esta spec entrega o contrato HTTP. | app | KAN-132 |
 
@@ -131,7 +131,7 @@ Sem `Authorization`: `GET /v1/feed?aba=para-voce` (e leitura de «Em alta») dev
 
 | Pergunta | Bloqueante? | Dono | Prazo |
 | -------- | ----------- | ---- | ----- |
-| Confirmar fórmula D-3 (`max` das três métricas) vs soma ponderada / limiar mínimo? | não | produto | refine-spec / PR API |
+| Fórmula de score e views idempotentes: fechadas na KAN-147 (soma simples a confirmar). | não | produto / Developer | KAN-147 |
 | «Em alta» é query do mesmo `GET /v1/feed` (ex. `aba=em-alta`) ou endpoint dedicado já existente a documentar? | não | Developer | no PR de implementação |
 | Quantidade máxima devolvida / pageSize default do carrossel Início (protótipo mostra 4)? | não | produto | se o app precisar de contrato explícito |
 | Campos exactos do DTO público (avatar URL, @handle, contagens) — alinhar ao app actual? | não | api + app | contrato no PR |

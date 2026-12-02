@@ -26,15 +26,24 @@ Os blocos entram em cascata: cada um sobe 14 px e aparece em 500 ms, com 40 ms d
    - Carrossel horizontal de cartões de vídeo **236 × 330 px**, raio 26 px, espaço 10 px, recuo inicial de 20 px e encaixe por item.
    - Cartão: foto cheia, degradê escuro de 72% da altura, botão “play” 34 px no canto superior direito (vidro), kicker lima “{Cidade} · {N} curtidas”, título editorial 36 px, frase 13 px `#E4E2EE`.
    - Toque → `08-pagina-do-lugar.md`. Ao passar o dedo/mouse, a foto dá zoom lento (1,06 em 6 s).
-   - **Convidado / sem GPS:** o bloco usa o ranking público semanal (ver regra abaixo). A copy «Nada em alta por perto ainda. Ative o GPS» **só** quando a falta de GPS for a causa real do vazio — não no web/guest quando o feed global está disponível (KAN-132 / Jean 02/12/2026).
+   - **Convidado (não logado):** o bloco usa o **ranking da plataforma inteira** (não GPS / locais próximos) — decisão Jean 02/12/2026 11:44; ver regra abaixo e KAN-147.
+   - **Logado:** mantém «perto de mim» com GPS (KAN-127 / fluxo autenticado).
+   - Se a API devolver lista vazia (nem semana actual nem anterior com itens), **a secção não aparece**.
+   - A copy «Nada em alta por perto ainda. Ative o GPS» **só** quando o utilizador está **logado** e a falta de GPS for a causa real do vazio — nunca para convidado com ranking de plataforma.
 
 ## Regra “Em alta”
-Decisão Jean (02/12/2026 10:58): «Em alta na semana» usa a janela dos **últimos 7 dias** e considera lugares/posts com muitos **likes OU comentários OU views** nessa semana (não só curtidas).
+Decisão Jean (02/12/2026 11:44; prevalece sobre a de 10:58 nas specs `127`/`128`):
 
-- Subtítulo do bloco no protótipo («Os mais curtidos dos últimos 7 dias») fica desalinhado da regra nova — copy a actualizar na implementação / ARB.
+1. Passar a **registar views** de cada review/post. «Em alta» combina **likes + comentários + views**, sempre na janela de **7 dias**.
+2. Utilizador **não logado:** «Em alta» = ranking da **plataforma inteira** (não locais próximos / GPS).
+3. Se a **semana actual** não tiver itens em alta, usar o ranking da **semana anterior**. Se a plataforma não tiver nada em alta (nem actual nem anterior), **a secção não aparece**.
+4. Utilizador **logado:** mantém «perto de mim» (GPS).
+
+- Subtítulo do bloco no protótipo («Os mais curtidos dos últimos 7 dias») fica desalinhado — copy a actualizar na implementação / ARB.
 - Quantidade exibida no protótipo: 4. Quantidade final: ainda `A DEFINIR`.
-- **Fórmula de ranking / desempate:** o base não fixa limiares. Proposta técnica mínima (a confirmar na API, spec `127-kan-119-feed-publico-convidado.md`): ordenar pelo **maior** entre likes, comentários e views da janela de 7 dias; desempate por data mais recente.
-- Leitura do ranking é **pública** (sem conta); curtir/salvar/seguir/comentar exigem conta (`04`, `09`).
+- **Fórmula de ranking / desempate (proposta técnica a confirmar — KAN-147 / Developer):** `score = likes_7d + comentários_7d + views_7d` (soma simples; se o base já definir pesos, usá-los); desempate por data mais recente. «Semana anterior» = janela dos 7 dias imediatamente anteriores à janela actual. Spec `133-kan-147-views-em-alta-semanal.md`.
+- Views: idempotentes (máx. 1 por visualizador / post / 24 h); ver KAN-147.
+- Leitura do ranking «Em alta» é **pública** (sem conta) para o ranking de plataforma; curtir/salvar/seguir/comentar exigem conta (`04`, `09`).
 
 ## Balão da Maya
 Visível no canto inferior direito (ver `27-maya.md`).
