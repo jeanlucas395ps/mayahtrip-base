@@ -3,7 +3,7 @@
 - Slug: `kan-123-email-invalido-convidar`
 - Status: `rascunho`
 - Data: 2026-12-02
-- Última atualização: 2026-12-02
+- Última atualização: 2026-12-02 (decisões Jean: textos duplicado e limite)
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/14-nova-viagem.md` (Passo 3, campo opcional), `.docs/BUSINESS/03-recuperar-senha.md` / `02-cadastro-e-verificacao.md` (mensagem «Digite um e-mail válido.»), `.docs/DESIGN_SYSTEM.md` (erro `#D2462A`), `.docs/QA.md`
@@ -57,8 +57,8 @@ Ao tocar «+» com e-mail inválido, aparece «Digite um e-mail válido.» (pt-B
 1. Utilizador no passo 3 preenche «E-mail de quem vai junto» e toca «+».
 2. **Inválido** (ex.: «abc»): mensagem localizada «Digite um e-mail válido.»; campo com borda de erro `#D2462A`; **nenhum** chip criado; texto pode permanecer para correção.
 3. **Válido** (ex.: `qa.teste@example.com`): chip criado com ação «Excluir» (comportamento actual de sucesso).
-4. **Duplicado** (mesmo e-mail válido de novo): aviso de duplicado **ou** ignorado **com feedback** visível (não silencioso) — redação exacta em pergunta aberta; nenhum segundo chip.
-5. **Limite 10:** ao tentar o 11º, feedback de limite; nenhum chip extra.
+4. **Duplicado** (mesmo e-mail válido de novo): mensagem **«Esse e-mail já foi adicionado.»** (pt-BR, decisão Jean); nenhum segundo chip.
+5. **Limite 10:** ao tentar o 11º, mensagem **«Limite de 10 convites.»** (pt-BR, decisão Jean); nenhum chip extra.
 6. Strings via `gen_l10n` (pt-BR, en, es).
 
 ## 7. Critérios de aceite
@@ -67,7 +67,7 @@ Ao tocar «+» com e-mail inválido, aparece «Digite um e-mail válido.» (pt-B
 
 - [ ] **AC-O1** — Dado o campo preenchido com «abc», quando toca em «+», então aparece «Digite um e-mail válido.» e nenhum chip é criado; verificado por print; ambiente: staging `web.mayahtrip.com`, viewport 390×844, pt-BR.
 
-- [ ] **AC-O2** — Dado e-mail válido repetido, quando toca em «+» de novo, então há aviso de duplicado **ou** é ignorado **com feedback**; verificado por print; ambiente: staging `web.mayahtrip.com`, viewport 390×844, pt-BR.
+- [ ] **AC-O2** — Dado e-mail válido repetido, quando toca em «+» de novo, então aparece «Esse e-mail já foi adicionado.» e nenhum segundo chip é criado; verificado por print; ambiente: staging `web.mayahtrip.com`, viewport 390×844, pt-BR.
 
 ### Desejáveis (AC-D)
 
@@ -79,7 +79,7 @@ Ao tocar «+» com e-mail inválido, aparece «Digite um e-mail válido.» (pt-B
 - Aprovação só se AC-O passarem.
 - Ambientes: `web.mayahtrip.com` (390×844 e 1366×768) e, quando houver build de loja, iOS/Android.
 
-**Nota:** o limite de 10 está no **escopo** da issue (mensagem ao passar do limite) mas **não** tem AC-O próprio; deve ser implementado e coberto no plano de testes / pergunta aberta sobre o texto exacto.
+**Nota:** o limite de 10 está no **escopo** da issue mas **não** tem AC-O próprio; texto pt-BR fechado («Limite de 10 convites.») — cobrir no plano de testes.
 
 ## 8. Premissas e decisões
 
@@ -89,6 +89,8 @@ Ao tocar «+» com e-mail inválido, aparece «Digite um e-mail válido.» (pt-B
 | P-2 | premissa | Limite «até 10» do bloco «Convidar alguém agora» é regra de produto da UI (issue); papel do convite continua A DEFINIR. | produto | issue + BUSINESS/14 |
 | D-1 | decisão | Falha silenciosa é proibida: inválido, duplicado e limite mostram feedback. | produto | AC-O + escopo |
 | D-2 | decisão | Papel do convite fora de escopo (A DEFINIR). | produto | BUSINESS/14 |
+| D-3 | decisão | Texto pt-BR de duplicado: **«Esse e-mail já foi adicionado.»** | Jean (produto), 02/12/2026 | AC-O2 / ARB |
+| D-4 | decisão | Texto pt-BR ao exceder 10: **«Limite de 10 convites.»** | Jean (produto), 02/12/2026 | plano de testes / ARB |
 
 ## 9. Impactos
 
@@ -121,8 +123,7 @@ Ao tocar «+» com e-mail inválido, aparece «Digite um e-mail válido.» (pt-B
 
 | Pergunta | Bloqueante? | Dono | Prazo |
 | -------- | ----------- | ---- | ----- |
-| Texto exacto do aviso de **duplicado** (e en/es)? A issue aceita «aviso de duplicado ou ignorado com feedback». | não | copy / produto | na implementação |
-| Texto exacto ao **exceder 10** convites (e en/es)? | não | copy / produto | na implementação |
+| Equivalentes en/es de «Esse e-mail já foi adicionado.» e «Limite de 10 convites.» (pt-BR já fechado por Jean)? | não | copy / produto | na implementação ARB |
 | Campo vazio + «+»: silêncio, ou mensagem «Digite um e-mail válido.»? | não | produto | na implementação |
 | Comparação de duplicado é case-insensitive / trim? | não | Developer | alinhar ao validador existente |
 | Papel do convite (A DEFINIR) — permanece fora até BUSINESS/14 fechar? | não | produto | não bloqueia esta fatia |

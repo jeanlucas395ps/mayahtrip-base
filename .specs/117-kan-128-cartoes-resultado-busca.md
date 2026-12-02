@@ -3,7 +3,7 @@
 - Slug: `kan-128-cartoes-resultado-busca`
 - Status: `rascunho`
 - Data: 2026-12-02
-- Última atualização: 2026-12-02
+- Última atualização: 2026-12-02 (decisão Jean: texto «Sem avaliações»)
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/07-busca.md`, `.docs/QA.md` (§3 estados vazio/erro/carregando), `.docs/DESIGN_SYSTEM.md`, `.docs/DESIGN.md` (imagem genérica por categoria)
@@ -103,6 +103,7 @@ Nos cartões de resultado da busca em pt-BR: notas com vírgula (ex.: 4,5); luga
 | D-1 | decisão | Escopo **só app**; correção de dados do catálogo é KAN-129 (dependência, fora do lote 2). | produto | issue KAN-128 / KAN-129 |
 | D-2 | decisão | Tooltip do título truncado fica fora (não está no Esperado nem nos AC-O). | produto | issue |
 | D-3 | decisão | Strings de UI via `gen_l10n` (pt-BR, en, es); sem emoji. | design system | ARB |
+| D-4 | decisão | Texto pt-BR do estado sem avaliações: **«Sem avaliações»** (fechado). Equivalentes en/es via `gen_l10n` na implementação. | Jean (produto), 02/12/2026 | AC-O1 / ARB |
 
 ## 9. Impactos
 
@@ -136,7 +137,7 @@ Nos cartões de resultado da busca em pt-BR: notas com vírgula (ex.: 4,5); luga
 
 | Pergunta | Bloqueante? | Dono | Prazo |
 | -------- | ----------- | ---- | ----- |
-| Texto exacto en/es para «Sem avaliações» (ex.: “No reviews” / “Sin valoraciones”)? | não | copy / produto | na implementação ARB |
+| Equivalentes en/es exactos para «Sem avaliações» (pt-BR já fechado por Jean)? | não | copy / produto | na implementação ARB |
 | Com `totalReviews>0`, o sufixo «(n)» mantém o formato actual ou também passa por NumberFormat da locale? | não | produto | se o print QA pedir consistência |
 | Título truncado precisa de tooltip numa task própria, ou fica aceitável? | não | QA / produto | fora desta issue |
 | Placeholder de categoria: reutilizar o mesmo asset/widget das outras superfícies (página do lugar, etc.) ou só no cartão da busca? | não | Developer | na implementação |
