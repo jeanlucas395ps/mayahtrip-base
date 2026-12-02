@@ -13,6 +13,7 @@ Login → “Explorar como convidado” (indicador giratório por 900 ms) → In
 | Carteira | Vazia (estado “Nenhuma viagem ainda”). |
 | Notificações | Só a de boas-vindas. Sem contador de não lidas além dela. |
 | Perfil | Tocar em Perfil abre o convite para criar conta. |
+| Maya | Pode abrir a folha e enviar chip/texto; **não** usa a IA. Resposta **local** a pedir login, com botão que leva ao login. Nunca o erro genérico «Não consegui responder agora». Ver `27-maya.md`. |
 
 ## Ações que pedem conta
 Ao tentar qualquer item abaixo, abre a folha **“Crie sua conta para {motivo}”**:
@@ -31,6 +32,8 @@ Ao tentar qualquer item abaixo, abre a folha **“Crie sua conta para {motivo}�
 | Comentar | comentar |
 | Abrir Perfil | ter seu perfil |
 | Faixa do Início | salvar suas viagens |
+
+> **Maya (convidado):** não entra nesta tabela de folha. Decisão Jean (02/12/2026 10:58): mensagem local na conversa + botão para o **login**, sem chamar API/IA. Spec `126-kan-127-maya-convidado.md` (KAN-127).
 
 ## Folha “Crie sua conta”
 - Centralizada: símbolo 34 px + logotipo `#15122E` 120 px.
