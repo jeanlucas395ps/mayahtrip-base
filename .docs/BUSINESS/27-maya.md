@@ -30,7 +30,18 @@ Todos os atalhos apenas **abrem** a tela; a ação é concluída pelo usuário.
 ## Idioma
 A Maya responde no idioma da interface ativo, e só nele: Português (Brasil) `pt-BR`, English `en` ou Español `es`. Perguntas rápidas, primeira mensagem e atalhos seguem o mesmo idioma.
 
+## Convidado (sem conta)
+Decisão Jean (02/12/2026 10:58) — fecha a dúvida pendente de `04-modo-convidado.md` / KAN-127:
+
+- O convidado **não** usa a Maya com IA.
+- Pode abrir a folha e enviar chip ou texto.
+- A Maya responde com **mensagem genérica local** (sem chamar IA nem API), pedindo login, com **botão que leva ao login**.
+- **Nunca** mostrar «Não consegui responder agora. Tente de novo em instantes.» neste fluxo.
+- Erro real de rede (offline): mensagem distinta com «Tentar de novo» (não o genérico acima).
+- Atalhos da tabela acima e cota Free/PRO aplicam-se só a conta autenticada.
+
 ## Decisões fechadas (ADR base 0002 / backend 0040)
 - **Contexto**: com viagem aberta, a Maya recebe título, datas, destinos e paradas do roteiro (só leitura).
 - **Histórico**: por viagem, com **várias sessões** por viagem; sem viagem, conversa global.
 - **Limites**: Free e PRO via `MAYA_FREE_DAILY_LIMIT` / `MAYA_PRO_DAILY_LIMIT` (padrão 20 / 1000 mensagens/dia).
+
