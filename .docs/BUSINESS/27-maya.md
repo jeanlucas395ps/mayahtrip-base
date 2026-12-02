@@ -40,6 +40,10 @@ Decisão Jean (02/12/2026 10:58) — fecha a dúvida pendente de `04-modo-convid
 - Erro real de rede (offline): mensagem distinta com «Tentar de novo» (não o genérico acima).
 - Atalhos da tabela acima e cota Free/PRO aplicam-se só a conta autenticada.
 
+### Cabeçalho Online/Offline e i18n (KAN-148 / achado QA KAN-127)
+- Com **rede**, o cabeçalho **não** mostra «Offline · sem conexão com a Maya» para o convidado (ele só recebe a resposta genérica local de login ao enviar). Sem rede, o estado offline continua.
+- Chips de sugestão e placeholder do campo da Maya passam por **ARB** (`pt` / `pt_BR` / `en` / `es`), alinhados ao idioma da UI — spec `134-kan-148-maya-convidado-offline-i18n.md`.
+
 ## Decisões fechadas (ADR base 0002 / backend 0040)
 - **Contexto**: com viagem aberta, a Maya recebe título, datas, destinos e paradas do roteiro (só leitura).
 - **Histórico**: por viagem, com **várias sessões** por viagem; sem viagem, conversa global.

@@ -3,11 +3,11 @@
 - Slug: `kan-127-maya-convidado`
 - Status: `rascunho`
 - Data: 2026-12-02
-- Última atualização: 2026-12-02 (decisão Jean: convidado não usa a Maya; resposta local pedindo login)
+- Última atualização: 2026-12-02 (follow-up KAN-148: cabeçalho offline falso + chips/placeholder i18n — ver `134-kan-148-maya-convidado-offline-i18n`)
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/04-modo-convidado.md` (Maya / convidado), `.docs/BUSINESS/27-maya.md` (chips, atalhos, erros), `.docs/QA.md`, `.docs/DESIGN.md`, `.docs/DESIGN_SYSTEM.md`
-- Specs relacionadas: `maya` / layout Maya; irmãs desta fila: `kan-119-feed-publico-convidado`, `kan-132-feed-em-alta-convidado`, `kan-129-catalogo-lugares-hml`
+- Specs relacionadas: `maya` / layout Maya; follow-up QA `kan-148-maya-convidado-offline-i18n` (KAN-148); irmãs desta fila: `kan-119-feed-publico-convidado`, `kan-132-feed-em-alta-convidado`, `kan-129-catalogo-lugares-hml`
 - ADRs relacionados: nenhum
 - Issue: [KAN-127](https://mayahtripdev.atlassian.net/browse/KAN-127) · épico [KAN-7](https://mayahtripdev.atlassian.net/browse/KAN-7)
 - Dependência: nenhuma
