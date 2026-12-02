@@ -28,7 +28,12 @@ Os blocos entram em cascata: cada um sobe 14 px e aparece em 500 ms, com 40 ms d
    - Toque → `08-pagina-do-lugar.md`. Ao passar o dedo/mouse, a foto dá zoom lento (1,06 em 6 s).
 
 ## Regra “Em alta”
-**Os lugares mais curtidos da semana** (últimos 7 dias). Quantidade exibida no protótipo: 4. Critério de desempate e quantidade final: `A DEFINIR`.
+Decisão Jean (02/12/2026 10:58): «Em alta na semana» usa a janela dos **últimos 7 dias** e considera lugares/posts com muitos **likes OU comentários OU views** nessa semana (não só curtidas).
+
+- Subtítulo do bloco no protótipo («Os mais curtidos dos últimos 7 dias») fica desalinhado da regra nova — copy a actualizar na implementação / ARB.
+- Quantidade exibida no protótipo: 4. Quantidade final: ainda `A DEFINIR`.
+- **Fórmula de ranking / desempate:** o base não fixa limiares. Proposta técnica mínima (a confirmar na API, spec `127-kan-119-feed-publico-convidado.md`): ordenar pelo **maior** entre likes, comentários e views da janela de 7 dias; desempate por data mais recente.
+- Leitura do ranking é **pública** (sem conta); curtir/salvar/seguir/comentar exigem conta (`04`, `09`).
 
 ## Balão da Maya
 Visível no canto inferior direito (ver `27-maya.md`).

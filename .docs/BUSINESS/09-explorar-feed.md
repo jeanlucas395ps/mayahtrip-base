@@ -38,7 +38,9 @@ Trocar de aba volta ao primeiro post. Posts de pessoas **bloqueadas ou silenciad
 2. Tocar no botão de progresso pula para o próximo imediatamente.
 3. Curtir, salvar e seguir exigem conta (convidado → convite).
 4. Aba vazia: tela `#120F2A` com ícone de marcador 28 px (bloco 64 px), título editorial 32 px “Nada salvo ainda” (Salvos) ou “Nada por aqui” (outras), texto explicativo e botão lima **Ver Para você**.
+5. **Leitura pública (Jean, 02/12/2026 10:58):** todo review/post é **público** para leitura sem token (somente leitura, paginada). O convidado vê a aba **Para você** (feed global, sem personalização por conta) e o bloco **Em alta na semana** do Início (`05`). Abas **Seguindo**, **Próximas viagens** e **Salvos** continuam a exigir conta (ou ficam vazias / pedem conta — comportamento de UI na spec de app). Comentar também exige conta.
 
 ## A DEFINIR
 - Duração real por vídeo (o anel de 9 s é do protótipo com fotos; para vídeo, sugerido: duração do vídeo).
 - Som (ligado/desligado por padrão).
+
