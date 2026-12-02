@@ -35,9 +35,12 @@ Todo lugar pertence a **uma de 10 categorias temáticas** ou à **genérica** (�
 1. A busca filtra a cada tecla por nome, categoria, bairro e cidade (sem diferenciar maiúsculas).
 2. Sem resultado: cartão “Nada por aqui ainda” / “Tente “pizza”, “museu” ou “Trastevere”.”
 3. Toque num resultado → `08-pagina-do-lugar.md`.
+4. **Completude na lista pública (Jean, 02/12/2026 10:58 / KAN-129):** lugares sem cidade são **excluídos da lista pública** ou têm `cityName` preenchido (backfill). Capa: resolvida (HTTP 200) ou **fallback documentado** pela imagem genérica da categoria (tabela acima); não expor lixo de teste.
+5. **Dados de teste em HML:** limpeza **aprovada** (Jean, 02/12/2026 10:58) por migration ou script idempotente, só com critérios explícitos (nomes/IDs/flags listados na spec `129-kan-129-catalogo-lugares-hml.md`), com backup ou log do removido, sem tocar em dados de utilizadores reais.
 
 ## A DEFINIR
 - Comportamento real dos filtros (no protótipo só mostram aviso).
 - Regra da dica da comunidade (de qual cidade/qual texto mostrar).
 - Ordenação dos resultados.
 - Busca por pessoas e por roteiros.
+
