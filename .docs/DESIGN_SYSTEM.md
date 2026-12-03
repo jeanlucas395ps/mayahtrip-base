@@ -15,6 +15,7 @@ Slogan de produto: “Planeje menos. Viaje mais.” A Maya é um balão de dúvi
 | Papel | Valor |
 | --- | --- |
 | Ação (única) | `#2B207F` |
+| Ação como texto/ícone (tema escuro) | variante clara — lavanda texto `#C9C1FF` / `#EBE8FF` ou lima `#C9FF27` (nunca `#2B207F` sobre fundo noturno); contraste ≥ 4,5:1 (texto normal) e ≥ 3:1 (texto grande/ícones) |
 | Acento | `#C9FF27` com texto `#15122E`, ou lima sobre roxo/escuro/foto |
 | Texto | `#15122E` |
 | Texto secundário | `#5E5A73` |
@@ -24,7 +25,7 @@ Slogan de produto: “Planeje menos. Viaje mais.” A Maya é um balão de dúvi
 | Deve | `#962A10` |
 | A receber | `#3A6B00` |
 
-Modo noturno e a tabela inteira: `DESIGN.md`, seção Dark Mode. Feed, abertura, login e foto não trocam de tema.
+Modo noturno e a tabela inteira: `DESIGN.md`, seção Dark Mode (`link / texto roxo` claro `#2B207F` → noturno `#C9C1FF`). Feed, abertura, login e foto não trocam de tema.
 
 ## Regras
 
