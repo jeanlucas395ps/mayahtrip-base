@@ -1,0 +1,142 @@
+# [Bug][app-v2] Compartilhar viagem: UI do convidado e aviso em 403 de papel (KAN-175)
+
+- Slug: `kan-175-compartilhar-ui-convidado`
+- Status: `rascunho`
+- Data: 2026-12-03
+- Última atualização: 2026-12-03
+- Responsável: Developer MayahTrip
+- Repositório: `mayahtrip-app`
+- Docs relacionados: `.docs/BUSINESS/26-compartilhar-viagem-e-papeis.md`, `.docs/BUSINESS/BUSINESS.md` §4.3, `.docs/QA.md` §3 App (papel sem permissão)
+- Specs relacionadas: `compartilhar-viagem` (`028-…`); `kan-158-display-name-generico` (`155-…`); irmãs deste lote: `kan-176-patch-trips-destinations`, `kan-178-credenciais-dom-pos-login`, `kan-182-maya-aviso-erro-409`, `kan-185-places-reviews-multipart`, `kan-160-capas-places-placeholder`, `kan-169-home-arranque-pedidos`, `kan-171-contraste-roxo-tema-escuro`, `kan-173-i18n-en-es-catalogo`
+- ADRs relacionados: nenhum
+- Issue: [KAN-175](https://mayahtripdev.atlassian.net/browse/KAN-175) · lote 03/12 · relacionada KAN-150 (fora)
+- Dependência: nenhuma (API 403 já correcta)
+
+## 1. Contexto
+
+**Problema:** em **Compartilhar viagem**, o **convidado** (não dono) vê «(você)» na linha do **dono**, vê «Alterar» e «Remover da viagem», e um **PATCH** de papel que devolve **403** fecha a folha **sem aviso**. A API já está correcta (403). Só o **app**.
+
+**Quem sente:** convidados na folha de partilha; dono (regressão a evitar).
+
+**Fatos:**
+
+1. BUSINESS/26: «(você)» no **seu** nome; só o **Dono** altera papéis e remove pessoas.
+2. API devolve 403 em PATCH de papel sem permissão — correcta.
+3. Fora: regras da API; divergência «supremo» convidar/excluir (**KAN-150**).
+
+## 2. Necessidade de negócio
+
+Mostrar acções que a API rejeita e fechar a folha sem feedback é UX e permissão quebradas.
+
+## 3. Objetivo e resultado observável
+
+1. Convidado (não dono): «(você)» só na linha dele; sem «Alterar» nem «Remover da viagem».
+2. Dono: «(você)» na linha do dono e «Alterar» nos demais.
+3. API 403 → aviso de erro e o papel anterior mantém-se; folha não «some» sem feedback.
+
+## 4. Usuários e permissões
+
+| Persona/papel | O que pode fazer | Restrições |
+| ------------- | ---------------- | ---------- |
+| Dono | Ver «(você)» em si; Alterar nos demais; Remover | Regra BUSINESS/26 |
+| Convidado (qualquer papel ≠ dono) | Ver lista; sem Alterar/Remover | Não PATCH de papel |
+| QA | Duas contas na mesma viagem | staging |
+
+## 5. Escopo
+
+### 5.1 Dentro do escopo
+
+- **App:** folha Compartilhar viagem + folha «Papel de {nome}».
+- Condicionar «(você)» ao participante = utilizador actual (não à linha do dono).
+- Ocultar «Alterar» e «Remover da viagem» quando o viewer **não** é dono.
+- Em PATCH de papel com **403**: mostrar aviso; manter papel anterior na UI; não fechar a folha sem aviso (manter contexto útil para o utilizador).
+- Testes de widget com papéis dono vs convidado + mock 403.
+
+### 5.2 Fora de escopo
+
+- Alterar regras/contratos da API (403 permanece).
+- Divergência Viajante supremo convidar/excluir — **KAN-150**.
+- Nome provisório / displayName — **KAN-158**.
+- Specs irmãs.
+- Redesign visual da folha.
+
+## 6. Comportamento esperado
+
+1. Sessão = convidado: na lista, «(você)» apenas na linha do próprio utilizador; linha do dono sem «(você)»; sem chip «Alterar»; sem «Remover da viagem».
+2. Sessão = dono: «(você)» na linha do dono; «Alterar» nos outros participantes; Remover disponível na folha de papel (como BUSINESS/26).
+3. Se um PATCH de papel receber 403 (ex. estado inconsistente / regressão): aviso visível; papel mostrado continua o anterior; folha não fecha em silêncio.
+
+## 7. Critérios de aceite
+
+### Obrigatórios (AC-O)
+
+- [ ] **AC-O1** — Dado utilizador convidado (não dono) na folha Compartilhar viagem, quando a lista é mostrada, então «(você)» aparece só na linha dele e não há «Alterar» nem «Remover da viagem»; verificado por teste de widget + UI; ambiente: staging, 390×844.
+
+- [ ] **AC-O2** — Dado o dono na mesma folha, quando a lista é mostrada, então «(você)» está na linha do dono e «Alterar» aparece nos demais; verificado por widget + UI; ambiente: staging.
+
+- [ ] **AC-O3** — Dado um PATCH de papel que devolve **403**, quando a acção é tentada, então o app mostra aviso de erro e o papel anterior mantém-se (sem fecho silencioso da folha); verificado por widget com mock 403; ambiente: widget / staging.
+
+### Desejáveis (AC-D)
+
+- não se aplica — o pedido não define AC-D para esta issue.
+
+## 8. Premissas e decisões
+
+| ID  | Tipo     | Descrição | Dono | Validação |
+| --- | -------- | --------- | ---- | --------- |
+| D-1 | decisão  | Só app; API 403 já correcta. | Pedido KAN-175 | escopo |
+| D-2 | decisão  | «(você)» = self, não «é o dono». | Pedido KAN-175 | AC-O1 / O2 |
+| D-3 | decisão  | Alterar/Remover só para dono. | BUSINESS/26 + pedido | AC-O1 / O2 |
+| D-4 | decisão  | 403 → aviso + papel anterior. | Pedido KAN-175 | AC-O3 |
+| P-1 | premissa | Identidade do viewer vem da sessão (`/me` / userId) comparada a `participants[].userId` / dono. | Developer | testes |
+| P-2 | premissa | KAN-150 (supremo) fora — não alterar matriz além de dono vs não-dono nesta fatia. | Pedido | escopo |
+
+## 9. Impactos
+
+| Área                   | Impacto |
+| ---------------------- | ------- |
+| Arquitetura/contratos  | Nenhum na API |
+| Dados                  | Nenhum |
+| UI/UX e acessibilidade | Permissões visíveis; aviso 403 |
+| Segurança              | UI alinhada à autorização |
+| Observabilidade        | Opcional: log do 403 no cliente |
+
+## 10. Plano de testes
+
+- Widget: viewer dono vs convidado — assert «(você)», presença/ausência Alterar/Remover.
+- Widget: mock PATCH 403 → aviso + papel inalterado + folha ainda na árvore (ou sheet pai aberta com feedback).
+- Manual: duas contas na mesma viagem em staging.
+- Casos de borda: convidado abre folha de papel por deep link residual — não deve expor Remover.
+
+## 11. Riscos e rollback
+
+| Risco | Probabilidade | Impacto | Mitigação |
+| ----- | ------------- | ------- | --------- |
+| Comparação self falha se userId null em pendente | média | média | Usar id de participante da sessão; testes |
+| Esconder Alterar também do dono por bug de role | baixa | alta | AC-O2 regressão |
+
+- Rollback: reverter app.
+- Critério para abortar: nenhum — API já está correcta.
+
+## 12. Perguntas em aberto
+
+| Pergunta | Bloqueante? | Dono | Prazo |
+| -------- | ----------- | ---- | ----- |
+| Copy exacta do aviso de 403 (ARB)? | não | app | reutilizar padrão de erro de permissão |
+
+## 13. Resultado
+
+Convidado vê «(você)» só em si e sem Alterar/Remover; dono mantém o fluxo BUSINESS/26; 403 de papel avisa e preserva o papel anterior.
+
+## 14. Definition of Ready
+
+- [x] Problema, usuário e valor claros
+- [x] Escopo e fora de escopo explícitos
+- [x] Critérios de aceite mensuráveis (`AC-*`)
+- [x] Premissas com dono e validação
+- [x] Impactos mapeados
+- [x] Plano de testes definido
+- [x] Riscos e rollback definidos
+- [x] Sem pergunta bloqueante em aberto
+- [ ] Spec revisada com `refine-spec`
+- [ ] Aprovada pelo responsável
