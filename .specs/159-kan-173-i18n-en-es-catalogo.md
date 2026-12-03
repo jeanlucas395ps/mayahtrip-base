@@ -1,0 +1,148 @@
+# [QA][app-v2] i18n en/es: barra, Carteira, viagem, Perfil, Configurações + idioma do catálogo (KAN-173)
+
+- Slug: `kan-173-i18n-en-es-catalogo`
+- Status: `rascunho`
+- Data: 2026-12-03
+- Última atualização: 2026-12-03
+- Responsável: Developer MayahTrip
+- Repositório: `mayahtrip-app`
+- Docs relacionados: `.docs/BUSINESS/35-idioma-e-moeda.md`, `.docs/BUSINESS/15-carteira-de-viagens.md`, `.docs/BUSINESS/16-viagem-capa-e-abas.md`, `.docs/BUSINESS/28-perfil.md`, `.docs/BUSINESS/27-maya.md`, `.docs/DESIGN_SYSTEM.md`, `.docs/QA.md` §3 App (textos em pt-BR/en/es)
+- Specs relacionadas: `kan-149-i18n-residual-inicio-assistente` (`145-…` — Início/sheet/wizard **fora**); `kan-145-strings-hardcoded-gen-l10n` (`131-…`); `idioma-moeda` (`040-…`); irmãs deste lote: `kan-176-patch-trips-destinations`, `kan-178-credenciais-dom-pos-login`, `kan-182-maya-aviso-erro-409`, `kan-185-places-reviews-multipart`, `kan-158-display-name-generico`, `kan-160-capas-places-placeholder`, `kan-169-home-arranque-pedidos`, `kan-171-contraste-roxo-tema-escuro`, `kan-175-compartilhar-ui-convidado`
+- ADRs relacionados: nenhum
+- Issue: [KAN-173](https://mayahtripdev.atlassian.net/browse/KAN-173) · lote 03/12 · residual pós KAN-149
+- Dependência: KAN-149 cobriu Início / sheet / wizard — **não** refazer; confirmar balão Maya
+
+## 1. Contexto
+
+**Problema:** com UI em **en** / **es**, a barra inferior, Carteira, tela da viagem (todas as abas), Perfil e Configurações ainda expõem literais em português (lista na issue). As chamadas de **catálogo** vão com `idioma=pt-BR`, daí nomes como «NOVA YORK» com UI em inglês.
+
+**Quem sente:** utilizadores en/es; QA i18n.
+
+**Fatos:**
+
+1. Superfícies desta fatia: barra inferior, Carteira, viagem (todas as abas), Perfil, Configurações.
+2. Passar o idioma da interface às chamadas de catálogo (`idioma=en` / `es` / `pt-BR`).
+3. Español com **tú**.
+4. 4 ARB (`pt`, `pt_BR`, `en`, `es`) via `gen_l10n`, incluindo plurais.
+5. Balão «Dúvidas? Maya» já corrigido no retrabalho KAN-149 (`mayaBalaoTexto`) — **não** refazer; só **confirmar** na spec se ainda falta algum literal.
+6. Fora: Início, sheet e wizard (KAN-149).
+
+## 2. Necessidade de negócio
+
+Fechar i18n nas superfícies diárias restantes e alinhar nomes de catálogo ao idioma da UI.
+
+## 3. Objetivo e resultado observável
+
+1. en — Home/barra, Carteira, viagem e Perfil sem os literais pt listados na issue.
+2. es — o mesmo, com tratamento **tú**.
+3. Em en, chamadas de catálogo usam `idioma=en` e os nomes vêm em inglês.
+4. Confirmar balão Maya (`mayaBalaoTexto`); inventariar só leftovers reais nessa área.
+
+## 4. Usuários e permissões
+
+| Persona/papel | O que pode fazer | Restrições |
+| ------------- | ---------------- | ---------- |
+| Conta com UI en/es | Navegar barras, Carteira, viagem, Perfil, Configurações | Locales ARB do projecto |
+| QA | `?lang=en` / `?lang=es` + network catálogo | staging 390×844 |
+
+## 5. Escopo
+
+### 5.1 Dentro do escopo
+
+- Migrar literais pt das superfícies listadas (e os da issue) para ARB **pt / pt_BR / en / es**, com plurais onde existirem contagens.
+- Español com **tú**.
+- Propagar locale da UI para query/header `idioma=` nas chamadas de **catálogo** (places e correlatos usados nessas telas).
+- Confirmar chave `mayaBalaoTexto` do balão; se ainda houver literal solto no balão, corrigir **só** esse leftover (sem reabrir KAN-149).
+- Testes i18n (widget/harness) nas superfícies desta fatia.
+
+### 5.2 Fora de escopo
+
+- Início, sheet «O que vamos fazer?», assistente/wizard — **KAN-149**.
+- Refazer o balão Maya se `mayaBalaoTexto` já estiver correcto.
+- Traduzir conteúdo gerado por utilizadores / Maya IA.
+- Specs irmãs.
+- Backend de geografia (só o parâmetro enviado pelo app).
+
+## 6. Comportamento esperado
+
+1. `?lang=en`: barra, Carteira, todas as abas da viagem, Perfil e Configurações sem os literais pt da issue.
+2. `?lang=es`: o mesmo; copy em **tú**.
+3. Com UI en, requests de catálogo incluem `idioma=en` (não `pt-BR`); nomes de lugares/cidades do catálogo reflectem inglês quando a API os tiver.
+4. Plurais correctos nos quatro ARB para strings com quantidade nestas telas.
+5. Balão Maya: se a chave `mayaBalaoTexto` já cobre «Dúvidas? Maya», marcar como confirmado; só corrigir se inspeção achar literal pt residual.
+
+## 7. Critérios de aceite
+
+### Obrigatórios (AC-O)
+
+- [ ] **AC-O1** — Dado UI **en**, quando se percorrem Home/barra, Carteira, viagem (todas as abas) e Perfil, então não aparecem os literais **pt** listados na issue KAN-173; verificado por inspeção UI + checklist da issue; ambiente: staging, 390×844.
+
+- [ ] **AC-O2** — Dado UI **es**, quando se percorrem as mesmas superfícies, então o mesmo critério de AC-O1 se aplica e a copy usa **tú**; verificado por inspeção; ambiente: staging.
+
+- [ ] **AC-O3** — Dado UI **en**, quando o app faz chamadas de catálogo, então usa `idioma=en` e os nomes devolvidos/exibidos vêm em inglês (ex. sem «NOVA YORK» forçado por `pt-BR`); verificado por network + UI; ambiente: staging.
+
+### Desejáveis (AC-D)
+
+- não se aplica — o pedido não define AC-D para esta issue.
+
+## 8. Premissas e decisões
+
+| ID  | Tipo     | Descrição | Dono | Validação |
+| --- | -------- | --------- | ---- | --------- |
+| D-1 | decisão  | Superfícies: barra, Carteira, viagem (todas abas), Perfil, Configurações. | Pedido KAN-173 | AC-O1 / O2 |
+| D-2 | decisão  | 4 ARB via gen_l10n; es com tú; plurais. | Pedido KAN-173 | ARB + testes |
+| D-3 | decisão  | Catálogo recebe o idioma da UI. | Pedido KAN-173 | AC-O3 |
+| D-4 | decisão  | Não refazer KAN-149; confirmar `mayaBalaoTexto`. | Pedido KAN-173 | inspeção |
+| P-1 | premissa | A lista exacta de literais pt está no corpo da issue KAN-173; o PR de implementação anexa o inventário ficheiro→chave. | QA / Developer | AC-O1 |
+| P-2 | premissa | «Home/barra» no AC-O1 refere-se à barra inferior visível na shell da Home (rótulos), não ao conteúdo do Início já coberto por KAN-149. | Pedido | escopo |
+
+## 9. Impactos
+
+| Área                   | Impacto |
+| ---------------------- | ------- |
+| Arquitetura/contratos  | Query `idioma=` nas APIs de catálogo |
+| Dados                  | Nenhum em escrita |
+| UI/UX e acessibilidade | Copy en/es completa nestas telas |
+| Segurança              | Nenhum |
+| Observabilidade        | Nenhum |
+
+## 10. Plano de testes
+
+- Widget i18n: pump das superfícies em en/es; assert ausência dos literais pt da issue.
+- Network: locale en → `idioma=en` no catálogo.
+- Manual: checklist issue em en e es; confirmar balão Maya.
+- Casos de borda: plurais 0/1/n; Configurações → mudar idioma em runtime.
+
+## 11. Riscos e rollback
+
+| Risco | Probabilidade | Impacto | Mitigação |
+| ----- | ------------- | ------- | --------- |
+| Issue lista incompleta de literais | média | média | Inventário por grep nas pastas das features |
+| Catálogo sem tradução en para alguns nomes | média | baixa | AC-O3 exige parâmetro correcto; nomes em falta = pergunta API |
+
+- Rollback: reverter ARB/código app.
+- Critério para abortar: nenhum para i18n UI; se API ignorar `idioma=`, documentar e manter envio correcto no app.
+
+## 12. Perguntas em aberto
+
+| Pergunta | Bloqueante? | Dono | Prazo |
+| -------- | ----------- | ---- | ----- |
+| Lista completa e actualizada dos literais pt da issue (anexar no PR)? | não | QA | checklist AC-O1 |
+| Ainda há literal pt no balão Maya além de `mayaBalaoTexto`? | não | Developer | confirmação no PR |
+
+## 13. Resultado
+
+Barra, Carteira, viagem, Perfil e Configurações passam por gen_l10n en/es (tú); catálogo usa o idioma da UI; balão Maya confirmado sem refazer KAN-149.
+
+## 14. Definition of Ready
+
+- [x] Problema, usuário e valor claros
+- [x] Escopo e fora de escopo explícitos
+- [x] Critérios de aceite mensuráveis (`AC-*`)
+- [x] Premissas com dono e validação
+- [x] Impactos mapeados
+- [x] Plano de testes definido
+- [x] Riscos e rollback definidos
+- [x] Sem pergunta bloqueante em aberto
+- [ ] Spec revisada com `refine-spec`
+- [ ] Aprovada pelo responsável
