@@ -26,7 +26,7 @@ Botão Compartilhar na capa da viagem ou toque nos avatares/“+” da capa.
 
 ## Regras de negócio
 1. O papel é definido **ao convidar** e pode ser alterado depois.
-2. E-mail inválido → aviso “Digite um e-mail válido”. Válido → a pessoa aparece na lista com o papel escolhido (nome provisório = parte do e-mail antes do @) e aviso “Convite enviado para {e-mail} como {papel}”.
+2. E-mail inválido → aviso “Digite um e-mail válido”. Válido → a pessoa aparece na lista com o papel escolhido e aviso “Convite enviado para {e-mail} como {papel}”. O **nome provisório** enquanto o convite está pendente é um **nome genérico** (nunca a parte do e-mail antes do @). Depois do aceite, o `displayName` passa a ser o **nome do perfil** da conta que aceitou.
 3. O convidado recebe notificação (app + push) e aceita/recusa (ver `06`). Recusa notifica quem convidou.
 4. Matriz de permissões em `BUSINESS.md` §4.3.
 5. Só o **Dono** altera papéis e remove pessoas (no protótipo, qualquer um vê os botões). Confirmar remoção: `A DEFINIR`.
