@@ -157,3 +157,13 @@ Convidado vê «(você)» só em si e sem Alterar/Remover; dono mantém o fluxo 
 - **Testes:** `test/ui/features/compartilhar_viagem/kan_175_compartilhar_ui_test.dart` — 403 e erro 500 mostram aviso e mantêm o papel.
 - **Branch para a stage:** `fix/kan-175-retrabalho-aviso-403-stage` → mayahtrip-app PR #59.
 - **Branch para a main:** `fix/kan-175-retrabalho-aviso-403-main` (a partir de `origin/main`, só o commit de retrabalho). A branch da main não inclui outras chaves de l10n que já estão só na stage (resolvidas no cherry-pick da `-stage`).
+
+## Retrabalho 05/12/2026 (QA comentário 10561 — AC-O3, aviso do 403 ainda invisível)
+
+- **Achado do QA:** com o PATCH do papel interceptado com 403, o papel e a folha ficam certos, mas nenhum toast/SnackBar aparece (nem na árvore de semantics, de 0,4 s a 3,2 s depois).
+- **Causa:** o retrabalho anterior (PR #59) envolveu a folha num `ScaffoldMessenger`, mas o aviso era disparado com `ScaffoldMessenger.of(context)` do `State`, cujo `context` fica ACIMA do messenger criado no `build`. O aviso ia para o messenger de fora, escondido atrás do modal. O teste passava porque `findsOneWidget` encontra o texto mesmo atrás do modal.
+- **Correção (app):** a folha guarda um `GlobalKey<ScaffoldMessengerState>` e passa `messenger:` a `mostrarMayahToast` (parâmetro novo, opcional). Em erro, também chama `SemanticsService.sendAnnouncement` (assertivo); o SnackBar já é liveRegion. O 403 já chegava ao handler (mapeado para `compartilharErroSemPermissaoPapel`).
+- **Testes (TDD, vermelhos antes):** `kan_175_compartilhar_ui_test.dart` — 403 e 500 simulados: o texto é `hitTestable` (visível por cima da folha), há um único SnackBar e o anúncio de acessibilidade é enviado. Suíte completa verde (1096).
+- **Branch para a stage:** `fix/kan-175-retrabalho-aviso-403-v2-stage` → mayahtrip-app PR #69 (squash, ffe4d61).
+- **Branch para a main:** `fix/kan-175-retrabalho-aviso-403-main` (commit d92ea1f sobre o 876511c; sem PR na main).
+- **Como testar:** como dono, em Compartilhar viagem, «Alterar» num aceito e escolher outro papel com o PATCH devolvendo 403: aparece por cima da folha «Sem permissão para alterar o papel.», o papel não muda e a folha continua aberta; o leitor de tela anuncia o texto.
