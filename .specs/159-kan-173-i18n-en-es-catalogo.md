@@ -155,3 +155,16 @@ Barra, Carteira, viagem, Perfil e Configurações passam por gen_l10n en/es (tú
 - **Teste:** `test/ui/features/carteira/kan_173_conector_idioma_test.dart`.
 - **Branch / PR:** `fix/kan-173-conector-idioma-ui` → `stage` (mayahtrip-app).
 - **Como testar:** AC-O1 `?lang=en` → barra, Carteira, viagem, Perfil e balão da Maya em en; cartão de 2 cidades «Lisbon and Porto». AC-O2 `?lang=es` → idem em es, «… y …». AC-O3 com a UI em en/es → GET /trips, /me/visits e /catalog/places/{id} com idioma=en/es.
+
+## Retrabalho 05/12 (feed Em alta e resíduos)
+
+O QA reprovou de novo o AC-O3 e apontou resíduos de pt: em `?lang=en`, a Home chamava `GET /v1/feed?aba=em-alta` sem `idioma`, e os cartões mostravam «LISBOA · 1 LIKE». No perfil e nas publicações, «Viajante curioso» e «Salvo por 0» continuavam em português. O título do dia «Dia livre» também aparecia na aba Roteiro («Dia livre 0 stops»).
+
+Correção:
+- `GET /v1/feed` passa a enviar `idioma=` com o locale da UI (Home «Em alta» e o feed do Explorar).
+- «Viajante curioso» e «Salvo por N» saíram dos literais e foram para l10n (en: «Curious traveler» / «Saved by N»; es: «Viajero curioso» / «Guardado por N»).
+
+«Dia livre» no título do dia da aba Roteiro **não foi alterado**: está na tela de roteiro em que o Dev1 trabalha (KAN-170 / KAN-194). O texto «Free day for now» (`roteiroDiaLivre`) já estava traduzido.
+
+Testes: `kan_159_em_alta_feed_test.dart` (idioma=en no feed) e `kan_173_residuos_i18n_test.dart`.
+PR app #55 (squash 66331cb).
