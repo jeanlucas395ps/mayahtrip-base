@@ -3,7 +3,7 @@
 - Slug: `kan-159-em-alta-home-feed`
 - Status: `rascunho`
 - Data: 2026-12-02
-- Última atualização: 2026-12-02
+- Última atualização: 2026-12-05
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/05-inicio.md`, `.docs/BUSINESS/09-explorar-feed.md`, `.docs/BUSINESS/10-comentarios-e-curtidas.md`, `.docs/QA.md`
@@ -141,3 +141,11 @@ Home logada mostra «Em alta na semana» a partir do feed semanal; some quando v
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA flow stage, 03/12 20:58 — AC-O3)
+
+- **Achado do QA:** AC-O2 passa (cityName ok). AC-O3 falha: além de GET `/v1/feed?aba=em-alta`, a Home pedia GET `/v1/catalog/places/{id}/cover` (404) para a imagem do cartão.
+- **Correção (app):** `LugaresRepositoryApi.sincronizarEmAltaDoFeed` não aponta mais `fotoUrl` para o catálogo; o cartão usa o placeholder. A API não tem rota pública para a mídia do post, e a capa do lugar viola o AC-O3.
+- **Teste:** `test/ui/features/inicio/kan_159_em_alta_feed_test.dart` (cartão sem URL de `/catalog/places`).
+- **Branch / PR:** `fix/kan-159-em-alta-sem-catalogo` → `stage` (mayahtrip-app).
+- **Como testar:** AC-O1 sem posts em alta → seção ausente. AC-O2 post com 1 like → «{Cidade} · 1 curtida». AC-O3 rede da Home: GET /feed?aba=em-alta e nenhum GET /catalog/places (inclusive /cover).
