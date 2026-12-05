@@ -25,3 +25,11 @@ As notificações já gravadas antes do deploy não têm os campos novos e mostr
 ## Testes
 - Backend: `notificacao.use-case.spec.ts` (3 novos).
 - App: `test/data/repositories/kan_174_convite_datas_pessoas_test.dart` (5).
+
+## Retrabalho 05/12/2026 (QA comentário 10487 — AC-O2 participantCount)
+
+- **Achado do QA:** convite com 3 participantes aceitos mostrava «4 pessoas». A consulta de `participantCount` incluía a linha provisória do próprio convite pendente (`joined_at` nulo).
+- **Correção (backend):** em `resumoDaViagem`, a contagem exige `removed_at IS NULL AND joined_at IS NOT NULL`.
+- **Testes:** `src/modules/notificacao/application/notificacao.use-case.spec.ts` — a consulta de participantes exige `joined_at IS NOT NULL`.
+- **Branch para a stage:** `fix/kan-174-retrabalho-contagem-pendente-stage` → mayahtrip-backend PR #47.
+- **Branch para a main:** `fix/kan-174-retrabalho-contagem-pendente-main` (a partir de `origin/main`, só o commit de retrabalho). Sem dependência de código só da stage.
