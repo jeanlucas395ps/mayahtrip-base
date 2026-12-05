@@ -3,7 +3,7 @@
 - Slug: `kan-175-compartilhar-ui-convidado`
 - Status: `rascunho`
 - Data: 2026-12-03
-- Última atualização: 2026-12-03
+- Última atualização: 2026-12-05
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/26-compartilhar-viagem-e-papeis.md`, `.docs/BUSINESS/BUSINESS.md` §4.3, `.docs/QA.md` §3 App (papel sem permissão)
@@ -140,3 +140,12 @@ Convidado vê «(você)» só em si e sem Alterar/Remover; dono mantém o fluxo 
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA flow stage, 03/12 21:14 — AC-O2)
+
+- **Achado do QA:** dono vê «(você)» certo, mas as linhas dos outros participantes aceitos não mostram «Alterar» nem «Remover da viagem».
+- **Causa:** `GET /v1/trips` não devolve `callerRole` (só `view`). O app inferia `papelDoUsuario` como Viajante supremo para o dono, e a folha só liberava os controles para `PapelViagem.dono`.
+- **Correção (app, só a folha):** `_viewerEhDono` = `idContaAtual` igual ao `userId` do participante dono; sem conta/`userId`, vale `papelDoUsuario`. `viagens_*` não foi tocado (lock do Dev1). Devolver `callerRole` na API fica como melhoria futura.
+- **Testes:** `test/ui/features/compartilhar_viagem/kan_175_compartilhar_ui_test.dart` (dono com papelDoUsuario null e supremo; supremo convidado sem controles).
+- **Branch / PR:** `fix/kan-175-compartilhar-dono` → `stage` (mayahtrip-app).
+- **Como testar:** AC-O1 convidado → «(você)» só na linha dele, sem «Alterar»/«Remover». AC-O2 dono → «(você)» na linha dele e «Alterar» nos aceitos; tocar «Alterar» mostra os papéis e «Remover da viagem». AC-O3 PATCH de papel com 403 → aviso e papel anterior mantido.
