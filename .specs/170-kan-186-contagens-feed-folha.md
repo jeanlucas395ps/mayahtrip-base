@@ -1,59 +1,30 @@
-# [Bug][api-v2] Cidade no detalhe do lugar (KAN-179)
+# KAN-186: Contagens do feed alinhadas à folha de comentários e curtidas
 
-- Slug: `kan-179-cidade-detalhe-lugar`
-- Status: `em execução`
-- Data: 2026-12-05
-- Última atualização: 2026-12-05
-- Responsável: Mayahtrip Developer 2
-- Repositório: `mayahtrip-backend`
-- Docs relacionados: `.docs/BUSINESS/07-busca.md`, `.docs/BUSINESS/08-pagina-do-lugar.md` (kicker «categoria · cidade»)
-- Specs relacionadas: KAN-129 (busca com cidade), KAN-192 (resolver de lugares, Developer 1 — não alterado)
-- ADRs relacionados: nenhum
-- Issue: [KAN-179](https://mayahtripdev.atlassian.net/browse/KAN-179)
+**Status:** implementada (stage) · **Task:** KAN-186 · **Repo:** mayahtrip-app · **Última atualização:** 05/12/2026 (retrabalho QA)
 
-## 1. Contexto
-Busca «Lisboa» → «Praça João Francisco Lisboa». Na lista (GET /v1/catalog/places?q=Lisboa) o item vem com cityName «São Paulo». No detalhe (GET /v1/catalog/places/{id}) cityName e cityId vêm null e o endereço só tem bairro (cityId null). A página do lugar mostra «PARQUE E NATUREZA ·» sem cidade.
-**Fato:** lugares gravados por seed/Google/OSM podem ficar sem `catalog.places.city_id`; o detalhe só lê a cidade por esse vínculo. A lista de hits OSM usa o cityName do Nominatim.
+## Contexto
+Os totais de curtidas e comentários do card do feed não acompanhavam a folha. O comentário próprio precisava aparecer com o nome de exibição e o sufixo «(você)».
 
-## 2. Necessidade de negócio
-A ficha do lugar precisa do kicker «{categoria} · {cidade}» coerente com a lista.
+> Nota: a publicação inicial desta spec (PR #35) gravou por engano o texto da KAN-179 neste arquivo. Este documento restaura o conteúdo correto da KAN-186 e registra o retrabalho do QA.
 
-## 3. Objetivo e resultado observável
-1. Lugar sem city_id, com coordenada, → detalhe com cityId e cityName da cidade mais próxima, no idioma pedido.
-2. Endereços sem cityId recebem o mesmo cityId.
-3. Sem coordenada ou sem cidade perto (±0,5°) → null, sem inventar.
+## Regras
+- Curtir/descurtir no card atualiza o total e o rótulo acessível; like já vindo da API não conta em dobro.
+- O total de comentários do card segue o total da folha depois de enviar ou excluir.
+- Comentário recém-enviado sem tempo relativo aparece como «agora».
+- O comentário da pessoa logada aparece como «{nome} (você)», com o nome de exibição do perfil (não o @usuário).
 
-## 4. Usuários e permissões
-| Persona/papel | O que pode fazer | Restrições |
-| --- | --- | --- |
-| Qualquer visitante | Ler a ficha pública do lugar | — |
+## Critérios de aceite
+- AC-O1: curtir um post com 0 curtidas → total 1 no card e «1» na folha; rótulo «Curtir, 1».
+- AC-O2: enviar um comentário na folha atualiza o balão/total do card.
+- AC-O3: a linha do próprio comentário é «{nome} (você) · agora» (ex.: «Ana QA (você) · agora»), não «@username · agora».
+- AC-O4: o total de comentários vindo da folha atualiza o rótulo acessível («Comentários, N»).
 
-## 5. Escopo
-### 5.1 Dentro do escopo
-- `CatalogoRepositorio.cidadeMaisProxima(lat, lng, idioma)` (Postgres: `geography.cities` + `geographic_translations`).
-- `CatalogoUseCase.lugar`: completa cidade só na leitura (não grava).
-### 5.2 Fora de escopo
-- Backfill de `city_id` no banco e resolução de cidade no upsert/enriquecimento (resolver de lugares, Developer 1).
-- Cidade dos hits Google na busca (KAN-129) e coordenada padrão sem GPS.
+## Testes
+`test/ui/features/explorar/kan_186_contagens_test.dart` e `test/data/repositories/repositories_api_test.dart`.
 
-## 6. Comportamento esperado
-- `city_id` gravado → usa o gravado, sem consulta extra.
-- Sem `city_id` e com lat/lng → cidade mais próxima na caixa ±0,5°, ordenada por distância equiretangular; nome traduzido quando houver.
-- Falha da consulta → loga aviso e devolve a ficha sem cidade (nunca 500 por isso).
+## Retrabalho 05/12
+O QA reprovou o AC-O3: depois de comentar, a linha saía «@qaanax · agora», sem nome e sem «(você)», e o avatar usava a inicial Q do username. Depois do POST, a lista era remapeada pela API; `_ehMeu` só comparava o username com `perfil.usuario`, `ehVoce` falhava e o rótulo caía no `@username`.
 
-## 7. Critérios de aceite
-- [ ] **AC-1** — Dado lugar da busca com cidade, quando GET /catalog/places/{id}, então cityName e cityId preenchidos e cityName igual ao da lista; verificado por resposta da API.
-- [ ] **AC-2** — Dado o mesmo lugar no app, quando abre a página do lugar, então kicker «Parque e natureza · São Paulo»; verificado por print.
-- [ ] **AC-3** — Dado lugar sem coordenada ou sem cidade perto, então cityName null (sem inventar); verificado por teste unitário.
+Correção: o repositório reconhece o autor pelo `authorId` (id da conta) e pelo username (sem `@`); guarda o nome de exibição vindo da API ou da sessão (`perfil.nome`); o rótulo e a inicial do avatar usam esse nome («Ana QA (você)», letra A). O `InicioView` liga `idContaAtual` e `nomeAtual` no `ComentariosRepositoryApi`.
 
-## 8. Premissas e decisões
-- Caixa de ±0,5° (~55 km) e cidade mais próxima: em metrópoles com subdistritos cadastrados como cidade, pode vir o subdistrito; a base local tem só cidades (GeoNames), aceitável para o kicker.
-- Sem gravação: evita mexer no pipeline de upsert/enriquecimento.
-
-## 9. Testes
-- Unitário: `src/modules/catalogo/application/catalogo.use-case.cidade.spec.ts` (preenche, não consulta quando há city_id, null sem coordenada/sem cidade, falha não derruba).
-- SQL validado com EXPLAIN no Postgres local; integração com API fica para o QA.
-
-## 10. Como testar
-- AC-1: GET /v1/catalog/places/{id}?idioma=pt-BR de um lugar listado com «São Paulo» → cityName «São Paulo» e cityId preenchido.
-- AC-2: abrir a página do lugar no app → «Parque e natureza · São Paulo».
+Testes: rótulo/avatar com «Ana QA»; mapeamento com `authorId` e `usuarioAtual` vazio → `usuario == 'me'` e `nome == 'Ana QA'`.
