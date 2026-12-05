@@ -3,7 +3,7 @@
 - Slug: `kan-185-places-reviews-multipart`
 - Status: `rascunho`
 - Data: 2026-12-03
-- Última atualização: 2026-12-03
+- Última atualização: 2026-12-05
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-backend`
 - Docs relacionados: `.docs/BUSINESS/12-avaliar-parada.md`, `.docs/QA.md` §3 API, `.docs/ARCHITECTURE.md`
@@ -141,3 +141,11 @@ Publicar avaliação com foto é o núcleo de «Avaliar parada» (BUSINESS/12). 
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA flow stage, 03/12 20:55)
+
+- **Achado do QA:** AC-O1 ainda 500; log local com `uploadCause` "Cannot read properties of undefined (reading 'garantirNoBanco')". AC-O2 já passava (400).
+- **Causa:** `ComunidadeUseCase` declarava `CatalogoUseCase` no construtor sem `@Inject`. O runtime (`tsx`/esbuild) não emite `design:paramtypes`, então o Nest injetava `undefined` e `avaliar()` falhava ao garantir o lugar no banco.
+- **Correção:** `@Inject(CatalogoUseCase)` + teste de regressão que confere token explícito nas 4 dependências (`self:paramtypes`). Varredura nos demais `@Injectable`: nenhum outro parâmetro de construtor sem `@Inject`.
+- **Branch / PR:** `fix/kan-185-review-catalogo-inject` → `stage` (mayahtrip-backend PR #29).
+- **Como testar:** AC-O1 — POST `/v1/places/{id}/reviews` multipart com JPG válido em `arquivos`, `rating` e `reviewText` em lugar do seed → 201. AC-O2 — mesmo POST com `text/plain` → 400 com mensagem.
