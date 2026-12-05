@@ -3,7 +3,7 @@
 - Slug: `kan-173-i18n-en-es-catalogo`
 - Status: `rascunho`
 - Data: 2026-12-03
-- Última atualização: 2026-12-03
+- Última atualização: 2026-12-05
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/35-idioma-e-moeda.md`, `.docs/BUSINESS/15-carteira-de-viagens.md`, `.docs/BUSINESS/16-viagem-capa-e-abas.md`, `.docs/BUSINESS/28-perfil.md`, `.docs/BUSINESS/27-maya.md`, `.docs/DESIGN_SYSTEM.md`, `.docs/QA.md` §3 App (textos em pt-BR/en/es)
@@ -146,3 +146,12 @@ Barra, Carteira, viagem, Perfil e Configurações passam por gen_l10n en/es (tú
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA flow stage, 03/12 21:05 — AC-O1/AC-O2 parcial e AC-O3)
+
+- **Achados do QA:** (1) cartão de viagem com 2 cidades mostra «Lisbon e Porto» em en/es; (2) com a UI em en/es, GET `/v1/trips`, `/v1/me/visits` e `/v1/catalog/places/{id}` saíam com `idioma=pt-BR`.
+- **Causas:** `Viagem.tituloCurto` juntava destinos com « e » fixo; a 1ª carga da Home rodava antes de ligar o idioma da UI (corrigido na KAN-156); o `PerfilViewModel` criava o `OndeJaEstiveViewModel` sem idioma (padrão pt-BR) para `/me/visits`.
+- **Correção (app):** `Viagem.tituloCurtoCom(junta)` com `AppLocalizations.novaViagemJuntaE` (« e » / « and » / « y », chave já existente) no cartão, capa, Carteira e Compartilhar; `PerfilViewModel(idioma:)` repassado ao `OndeJaEstiveViewModel`, com a Home passando o locale da UI. A ordem da 1ª carga vem da KAN-156.
+- **Teste:** `test/ui/features/carteira/kan_173_conector_idioma_test.dart`.
+- **Branch / PR:** `fix/kan-173-conector-idioma-ui` → `stage` (mayahtrip-app).
+- **Como testar:** AC-O1 `?lang=en` → barra, Carteira, viagem, Perfil e balão da Maya em en; cartão de 2 cidades «Lisbon and Porto». AC-O2 `?lang=es` → idem em es, «… y …». AC-O3 com a UI em en/es → GET /trips, /me/visits e /catalog/places/{id} com idioma=en/es.
