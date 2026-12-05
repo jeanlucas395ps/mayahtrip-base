@@ -168,3 +168,11 @@ Correção:
 
 Testes: `kan_159_em_alta_feed_test.dart` (idioma=en no feed) e `kan_173_residuos_i18n_test.dart`.
 PR app #55 (squash 66331cb).
+
+## Retrabalho 05/12 (2) — AC-O1 textos ainda em pt (QA 10532)
+- **Achado do QA:** com a UI em en continuavam em pt, no Perfil, «Publicações em breve», «Plano PRO» e «Seu plano PRO está ativo»; no Itinerary, o título do dia «Dia 1» (e «Dia livre»); no Explorar, os nomes acessíveis dos botões do post («Curtir, 0», «Comentários, 0», «Salvar», «Seguir», «Enviar», «Roteiro»). Menores: nota das paradas «4,4»/«0,0» em en e `GET /me/visits?idioma=pt-BR` no arranque com a UI em en.
+- **Causa:** textos fixos em pt nas views (e «Dia N»/«Dia livre» guardados em pt no modelo/API), fora das chaves de l10n.
+- **Correção (app):** varredura de Perfil, sheet de capa, Explorar e Roteiro (lista); cerca de 65 chaves novas nos 4 ARB (pt, pt_BR, en, es). No Roteiro só troca texto por chave: `textos_dia.dart` mostra «Dia N»/«Dia livre» no idioma da UI sem mexer nos dados ou na lógica. A nota das paradas e a do cartão do lugar usam o locale. O primeiro `GET /me/visits` espera um microtask, para sair com o idioma da UI.
+- **Só na stage:** os rótulos «Curtir, N» e «Comentários, N» (KAN-186) não existem na main; ficaram num commit extra da `-stage` (chaves `explorarCurtirRotulo` e `explorarComentariosRotulo`).
+- **Testes:** `test/ui/features/inicio/kan_173_telas_en_test.dart` (Perfil en/es, Roteiro en, Explorar en/es). Suíte completa verde. `explorar_view_test.dart` agora fixa o locale pt-BR.
+- **Fora de escopo:** «Dia N» nas folhas de inserir no roteiro, detalhe da parada e adicionar parada.
