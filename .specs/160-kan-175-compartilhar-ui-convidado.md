@@ -149,3 +149,11 @@ Convidado vê «(você)» só em si e sem Alterar/Remover; dono mantém o fluxo 
 - **Testes:** `test/ui/features/compartilhar_viagem/kan_175_compartilhar_ui_test.dart` (dono com papelDoUsuario null e supremo; supremo convidado sem controles).
 - **Branch / PR:** `fix/kan-175-compartilhar-dono` → `stage` (mayahtrip-app).
 - **Como testar:** AC-O1 convidado → «(você)» só na linha dele, sem «Alterar»/«Remover». AC-O2 dono → «(você)» na linha dele e «Alterar» nos aceitos; tocar «Alterar» mostra os papéis e «Remover da viagem». AC-O3 PATCH de papel com 403 → aviso e papel anterior mantido.
+
+## Retrabalho 05/12/2026 (QA comentário 10491 — AC-O3 aviso 403)
+
+- **Achado do QA:** o PATCH de papel com 403 não alterava o papel no backend, mas o app não mostrava aviso visível. O SnackBar ia no Scaffold de baixo e ficava escondido pelo modal.
+- **Correção (app):** aviso na própria folha via `mostrarMayahToast` (folha envolvida em `ScaffoldMessenger`/`Scaffold`); copy traduzida (`compartilharErroSemPermissaoPapel` / `compartilharErroAlterarPapel`); o mesmo aviso genérico traduzido vale para outros erros (não só 403). O papel anterior mantém-se e a folha permanece aberta.
+- **Testes:** `test/ui/features/compartilhar_viagem/kan_175_compartilhar_ui_test.dart` — 403 e erro 500 mostram aviso e mantêm o papel.
+- **Branch para a stage:** `fix/kan-175-retrabalho-aviso-403-stage` → mayahtrip-app PR #59.
+- **Branch para a main:** `fix/kan-175-retrabalho-aviso-403-main` (a partir de `origin/main`, só o commit de retrabalho). A branch da main não inclui outras chaves de l10n que já estão só na stage (resolvidas no cherry-pick da `-stage`).
