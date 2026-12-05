@@ -176,3 +176,15 @@ PR app #55 (squash 66331cb).
 - **Só na stage:** os rótulos «Curtir, N» e «Comentários, N» (KAN-186) não existem na main; ficaram num commit extra da `-stage` (chaves `explorarCurtirRotulo` e `explorarComentariosRotulo`).
 - **Testes:** `test/ui/features/inicio/kan_173_telas_en_test.dart` (Perfil en/es, Roteiro en, Explorar en/es). Suíte completa verde. `explorar_view_test.dart` agora fixa o locale pt-BR.
 - **Fora de escopo:** «Dia N» nas folhas de inserir no roteiro, detalhe da parada e adicionar parada.
+
+## Retrabalho 05/12 (3) — AC-O1 resíduos de texto e formato (QA 10572)
+- **Achado do QA:** (a) com a UI em en e es, o cartão do lugar do post no Explorar mostrava «Comunidade» (pt) em lugares sem categoria de catálogo (`lugares_repository_api.dart`, `categoria: 'Comunidade'` fixo); (b) a distância entre paradas do Itinerary em en saía «4 min · 1,1 km» (vírgula); (c) observação: ao abrir o Perfil, `GET /feed?aba=para-voce` saía sem `idioma`.
+- **Causa:** (a) string de UI dentro do repositório; (b) `formatarDistanciaKm` trocava o ponto por vírgula à mão, sem locale; (c) `PublicacoesRepositoryApi` chamava `feed()` sem idioma.
+- **Correção (app):**
+  - (a) o repositório deixa `categoria` vazia e marca `Lugar.source = kFonteFeedComunidade`; o cartão do Explorar (`ResumoLugarCard`), a página do lugar e a folha de escolher lugar mostram `lugarCategoriaComunidade` (l10n: «Comunidade» / «Community» / «Comunidad») via `Lugar.categoriaExibida`. Categoria do post ou do catálogo continua tendo prioridade.
+  - (b) `formatarDistanciaKm` / `formatarDistanciaComEspaco` / `formatarTrechoCarro` recebem `locale` e usam `NumberFormat('0.0', locale)`; o conector do Roteiro (lista) passa o locale da UI: en «1.1 km», es/pt «1,1 km».
+  - (c) `PublicacoesRepositoryApi` aceita `idioma` e `inicio_view.dart` passa o idioma da UI (mesmo padrão do `/me/visits`).
+- **Testes (en e es, vermelhos antes):** `test/ui/features/inicio/kan_173_retrabalho3_test.dart` (11): repositório sem texto de UI, rótulo l10n, cartão do Explorar em en/es, distância em en/es/pt e no conector do Roteiro, `idioma=en|es|pt-BR` no feed do Perfil. Suíte completa verde (1107 na stage, 1013 na main).
+- **Branch para a stage:** `fix/kan-173-retrabalho3-stage` → mayahtrip-app PR #73 (squash 469b571).
+- **Branch para a main:** `fix/kan-173-conector-idioma-ui-main-v3` (commit d91b506 acrescentado ao PR #71, sem merge).
+- **Fora de escopo / observado:** em es, a linha «N consejos · ★ nota · Ver más» do cartão da parada estoura 18 px a 390 px de largura (problema de layout anterior, não tocado); «Lisbon» em es é dado (tradução só em en no banco local); o texto das paradas gerado pela IA não é texto de UI.
