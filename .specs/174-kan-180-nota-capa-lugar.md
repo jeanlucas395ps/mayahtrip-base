@@ -26,3 +26,10 @@ O lock do Dev1 em `lib/l10n` foi liberado. Os botões salvar e compartilhar da c
 - `lugarCapaCompartilhar`: Compartilhar / Share / Compartir
 
 O botão voltar já usava `comumVoltar`. Os testes do retrabalho cobrem os 3 idiomas.
+
+## Retrabalho 05/12 (2) — AC-O2 com nota do feed (QA 10531)
+- **Achado do QA:** lugares com nota no cartão do Explorar («4,4», «4,5») abriam a página com a capa «Sem avaliações», embora `GET /v1/catalog/places/{id}` devolva `averageRating`.
+- **Causa:** o Explorar abria `PaginaDoLugarView(lugar: <cache do feed>)` sem `lugarId`/`api`. O cache do feed guarda o lugar provisório (nota 0, sem `totalReviews`) e, nesse modo, a página nunca pedia a ficha. A Home e a Busca já abriam com `lugarId`+`api`; só o Explorar não.
+- **Correção (app):** o Explorar abre com `lugarId` + `lugarInicial` + `api` (quando o repositório é o da API). Enquanto a ficha chega, a capa não afirma «Sem avaliações» nem «0,0» (só se o lugar provisório não tem nota nem contagem). Se a ficha falhar, o comportamento anterior se mantém.
+- **Teste de regressão:** `test/ui/features/pagina_do_lugar/kan_180_nota_do_feed_test.dart` — tocar o cartão do lugar no Explorar pede a ficha e a capa mostra «4,4» em pt-BR, sem «Sem avaliações» no meio.
+- **Dependências:** nenhuma do lado da main. A nota/categoria no cartão do feed (KAN-164) só existe na stage; esta correção não depende dela.
