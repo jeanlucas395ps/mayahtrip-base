@@ -85,7 +85,7 @@ Fora deste PRD, e fora do app:
 - Galeria de fotos da viagem (no lugar dela está a lista de compras).
 - Maya gravando viagem, gasto ou roteiro.
 - Cobrança, assinatura, cartão e faturas (site de planos + Asaas, via API).
-- Preço e features do PRO (o administrador grava no painel; não há preço padrão no app).
+- Preço e features do PRO no app (o app não mostra preço; o valor vem do seed de HML e é gravado no painel).
 - Operação interna: catálogo, moderação, denúncias, planos (painel).
 - Cobrança dentro da loja (App Store e Google Play).
 - Preferência de notificação por tipo e push no navegador, neste ciclo.
@@ -173,7 +173,8 @@ Toda notificação existe na central do app. O push do celular sai pelo Firebase
 ### Idioma, moeda e fuso
 
 - Interface só em **Português (Brasil)** `pt-BR`, **English** `en` e **Español** `es`. O mesmo conjunto vale na API, no painel e no site de planos.
-- Padrão: “Minha localização”. Escolha do perfil prevalece sobre o lugar.
+- Padrão: “Minha localização”. Escolha do perfil prevalece sobre o lugar. Sem GPS, vale a cidade das preferências; sem ela, o app pede para escolher a cidade. **Não há mais São Paulo como padrão:** a decisão de 02/12/2026 foi superada pela KAN-356 (ver `BUSINESS/35-idioma-e-moeda.md`).
+- Espanhol: tratamento **«tú»** (decisão Jean, 02/12/2026 14:41). A revisão por falante nativo ainda não foi feita. Hoje o app mistura formas («Ingrese» ao lado de «tienes»); alinhar é trabalho de código, fora desta doc.
 - Moedas de exibição oferecidas: a da localização, euro, real, dólar e libra.
 - Fuso mostrado em relação à localização atual (ex.: “+1h”, “Mesmo horário de Lisboa”).
 
@@ -264,7 +265,11 @@ Nenhuma delas bloqueia este PRD. Bloqueiam só a fatia em que aparecem. Lista ca
 
 | Tema | O que falta decidir |
 | --- | --- |
-| PRO | Preço, ciclo e features vêm do painel. A cota da Maya já tem padrão (20 / 1000) |
+| PRO | **Fechado (Jean, 02/12/2026):** vale o seed de HML, **R$ 27,90/mês ou R$ 247,90/ano** (BRL); o painel pode alterar. Free: 1 viagem por IA, 1 viagem ativa, 3 gastos e roteiro manual. PRO: ilimitado, com roteiro por IA, mapas, documentos, mala, compras e multidestino. A cota da Maya já tem padrão (20 / 1000) |
+| Cupom | Vale para o app, mas só é aplicado no painel (site de planos); o app não tem campo de cupom |
+| Trial e estorno | Não existe trial de 7 dias no código. O que existe é a **janela de estorno de 7 dias** depois do teste gratuito (refund.trial_days, padrão 7) e de 60 dias para cobrança duplicada. Documentado como está hoje (ok do Jean) |
+| Notificações do convidado | O convidado só recebe a notificação local de boas-vindas, sem push (ok do Jean) |
+| Login | Limite de 10 tentativas com bloqueio progressivo de 1/5/15/60 min: requisito ainda não implementado (KAN-94) |
 | Notificação | Preferência por tipo, fora deste ciclo |
 | Papéis | Quem além do Dono convida e remove; confirmação ao remover. A ACL de documento já está fechada |
 | Feed | Duração real do vídeo e som ligado ou desligado. A ordem de “Para você” já está fechada |
