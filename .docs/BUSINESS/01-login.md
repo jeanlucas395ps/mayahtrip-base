@@ -7,12 +7,14 @@ Permitir que o usuário entre com **Google** ou **e-mail e senha**, crie conta o
 A tela tem duas camadas:
 
 ### Camada de fundo (carrossel de fotos)
-- Fundo `#120F2A` com **5 fotos** em tela cheia, trocando a cada **4 s** (ciclo de 20 s), em ordem:
-  1. Roma · Fontana di Trevi
-  2. Lisboa · Elétrico 28
-  3. Paris · Rio Sena
-  4. Londres · Westminster
-  5. Paris · Torre Eiffel
+- Fundo `#120F2A` com **6 fotos** em tela cheia, trocando a cada **4 s** (ciclo de 24 s), na ordem do app (decisão Jean, 02/12/2026 14:41: manter o carrossel do app e alinhar a doc; KAN-150):
+  1. Roma · Coliseu
+  2. Paris · Eiffel Tower
+  3. Rio de Janeiro · Cristo Redentor
+  4. London · Big Ben
+  5. New York · Statue of Liberty
+  6. Sydney · Sydney Opera House
+  O carrossel só gira no passo inicial; nos passos com formulário (e-mail, cadastro, códigos, senha) a foto fica parada (KAN-365 AC-O6).
 - Cada foto entra com esmaecimento e zoom suave (escala 1,12 → 1).
 - Gradiente sobre as fotos (de cima para baixo): `rgba(18,15,42,.55)` 0% → transparente 22% → `.2` 40% → `.85` 70% → `.95` 100%.
 - **Topo** (56 px do topo, 22 px das laterais): símbolo 30 px + logotipo branco 112 px.
@@ -47,8 +49,9 @@ De cima para baixo, espaçamento 12 px:
 4. Não há login com Facebook nem Apple no momento. Apple: `A DEFINIR`.
 
 ## Erros
-- Mensagens para e-mail/senha incorretos, conta inexistente e bloqueio por tentativas: `A DEFINIR` (o protótipo não simula erro de login).
+- Mensagens de erro de login são **genéricas**: não revelam se o e-mail existe nem qual dos dois campos errou (decisão Jean, 02/12/2026 14:41).
+- O espaço da mensagem de erro é reservado (altura fixa), para os campos não mudarem de posição (KAN-365 AC-O5).
+- **Limite de tentativas e bloqueio progressivo — requisito AINDA NÃO IMPLEMENTADO (KAN-94):** 10 tentativas de senha; depois, bloqueio progressivo de 1 min, 5 min, 15 min e teto de 60 min; o contador zera após um login com sucesso. Definido pelo orquestrador e aceito pelo Jean em 02/12/2026 14:41. Hoje o backend só tem rate limit genérico (ThrottlerGuard); a regra acima entra com a KAN-94.
 
 ## A DEFINIR
-- Limite de tentativas de senha e bloqueio temporário.
 - Conteúdo de Termos de uso e Política de privacidade.

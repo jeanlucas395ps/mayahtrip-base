@@ -57,3 +57,7 @@ Câmbio do dia: `api.frankfurter.dev`.
 | Franco suíço | CHF |
 | Yuan chinês | CNY |
 | Iene japonês | JPY |
+
+## Localização sem GPS (KAN-150, KAN-356)
+- O app resolve a posição nesta ordem: **1) GPS** (com permissão); **2) a cidade das preferências/perfil** (geocodificada); **3)** sem nenhuma das duas, **pede para o usuário escolher uma cidade** (banner “Ativar localização” e tela de escolha). Não há coordenada fixa de fallback.
+- **Decisão superada:** a decisão do Jean de 02/12/2026 14:41 (“localização padrão sem GPS: São Paulo”) foi **superada pela KAN-356** (ticket do Jean, aprovado pelo QA), cujo AC-O5 tirou São Paulo do padrão.
