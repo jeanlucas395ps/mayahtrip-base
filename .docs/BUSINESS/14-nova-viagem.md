@@ -41,7 +41,7 @@ Tela cheia com a foto do destino (zoom 1,15 → 1,02 em 4 s) sob véu `rgba(21,1
 - Do zero: “Criando os dias da viagem” → “Preparando gastos e checklist” → “Pronto!”
 
 ## Resultado
-- Viagem criada com nome = destinos unidos por “ e ”, 1 dia por dia do período, cidades distribuídas proporcionalmente entre os dias.
+- Viagem criada com nome = destinos unidos por “ e ”, 1 dia por dia do período, cidades distribuídas proporcionalmente entre os dias como overnight sugerido (KAN-202: preferência, não exclusividade — um dia pode ter paradas de várias cidades).
 - Ritmo **Tranquilo** limita a 3 paradas por dia.
 - Mala inicial: Essenciais (Documento de identidade, Cartão de crédito, Carregador) e Roupas (Calçado confortável, Casaco leve).
 - Participantes: o criador como **Dono**; demais adultos como Viajante supremo (nomes provisórios).
