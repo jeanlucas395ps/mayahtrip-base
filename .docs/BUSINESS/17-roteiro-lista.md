@@ -1,7 +1,7 @@
 # 17 — Roteiro em lista
 
 ## Layout
-1. **Seletor de dias** (carrossel): botões mín. 96 px, raio 18 px, padding 10/14 px — “Dia N” (13 px/700), data (12 px, 75%) e “· {cidade}” quando a viagem tem várias cidades, e “N paradas” (12 px/700 roxo; lima no ativo). Ativo: fundo `#2B207F`, texto branco. No fim, botão tracejado 56 px “+” → **adicionar dia** (aviso “Dia N adicionado”; nome “Dia livre”).
+1. **Seletor de dias** (carrossel): botões mín. 96 px, raio 18 px, padding 10/14 px — “Dia N” (13 px/700), data (12 px, 75%) — sem “· {cidade}” (o chip de cidade saiu no KAN-244; ver regra 5) — e “N paradas” (12 px/700 roxo; lima no ativo). Ativo: fundo `#2B207F`, texto branco. No fim, botão tracejado 56 px “+” → **adicionar dia** (aviso “Dia N adicionado”; nome “Dia livre”).
 2. **Lista | Mapa** (segmentado) → mapa em `18`.
 3. Título do dia (h2) + “N paradas · {custo} aprox.” (custo = soma dos preços das paradas). Com **3+ paradas**, chip **⚡ Otimizar** (ver `18`).
    - Com **2+ paradas**, linha de dica discreta logo abaixo (12 px, `#8C889E`): ícone de alça + “Arraste para reordenar · ” + ícone de lixeira + “para remover”.
@@ -44,3 +44,5 @@ Cartão com ícone de pin 26 px em bloco 56 px `#EBE8FF`: “Dia livre por enqua
 2. Itens recém-adicionados piscam com halo lima (1,4 s).
 3. Reordenar e remover: ver seções acima.
 4. Assistente júnior: vê, mas não marca, não adiciona, não otimiza, **não reordena e não remove** (alça e lixeira não aparecem para ele).
+5. **Dia multi-cidade (KAN-202):** um dia não pertence a uma cidade só. Pode ter paradas de cidades diferentes (ex.: manhã em Budapeste, deslocamento e tarde em Viena). A cidade do dia é uma lista ordenada (0, 1 ou várias; cartão «Cidade do dia», KAN-243/244); `trip_destination_id` do dia é só o overnight sugerido, opcional. Adicionar ou inserir parada nunca bloqueia nem filtra pela «cidade do dia».
+6. **Geração (KAN-202):** a distribuição usa o overnight como preferência, não como cidade exclusiva. O prompt permite misturar cidades no mesmo dia, com a troca marcada por uma atividade de transição; no dia de troca, a manhã fica na cidade de partida e o resto na de chegada.

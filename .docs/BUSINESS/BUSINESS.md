@@ -211,7 +211,8 @@ Detalhes de cada tela: arquivos numerados. Modo noturno: `33-aparencia.md`.
 
 ## 10. Pendências gerais (`A DEFINIR`)
 
-- Preço e features do PRO são gravados pelo administrador em `PANEL/08-planos.md`. Não há preço padrão no código.
+- Preço do PRO: R$ 27,90/mês ou R$ 247,90/ano (seed de HML, decisão Jean 02/12/2026); o administrador pode alterar em `PANEL/08-planos.md`. O app não mostra preço.
+- Cupom: vale para o app, mas só é aplicado no painel (site de planos).
 - Preferências de notificação por tipo.
 - Permissões de convidar/remover para “Viajante supremo” e “Viajante experiente”.
 - Limites de mídia por avaliação (quantidade, tamanho, duração de vídeo).

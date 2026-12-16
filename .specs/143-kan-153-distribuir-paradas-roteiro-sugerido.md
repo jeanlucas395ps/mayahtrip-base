@@ -151,3 +151,12 @@ A geração de roteiro sugerido na API distribui paradas pelos dias do período 
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA 10400)
+
+- **Bug:** com o app aberto as paradas eram gravadas em dobro.
+- **Causa:** o POST generate com job ativo devolvia o mesmo `jobId`, mas o use case arrancava outra geração para esse job.
+- **Regra:**
+  - Resposta reaproveitada (job ativo ou mesma `Idempotency-Key`) nunca arranca nova geração.
+  - Uma única geração por `jobId` por processo.
+  - Backend PR #32, squash 63722f9.

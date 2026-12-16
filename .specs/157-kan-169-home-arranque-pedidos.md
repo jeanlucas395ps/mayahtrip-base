@@ -3,7 +3,7 @@
 - Slug: `kan-169-home-arranque-pedidos`
 - Status: `rascunho`
 - Data: 2026-12-03
-- Última atualização: 2026-12-03
+- Última atualização: 2026-12-05
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/05-inicio.md`, `.docs/BUSINESS/28-perfil.md`, `.docs/QA.md` §3 App, `.docs/ARCHITECTURE.md`
@@ -139,3 +139,12 @@ Arranque autenticado da Home com no máximo 1× profile/preferences/feed para-vo
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA flow stage, 03/12 20:56 — AC-O2)
+
+- **Achado do QA:** AC-O1 e AC-O3 passam; AC-O2 falha: conta "sem capa" faz GET `/v1/me/profile/cover?t=…` → 404 no arranque.
+- **Causa:** o cadastro sorteia uma capa padrão (`chaveCapaPadraoAleatoria`), então `GET /me/profile` devolve `temCapa: true` + `capaPadraoId`. O app tratava qualquer `temCapa` como capa enviada e pedia o ficheiro à API (404 quando o default não está no storage do ambiente).
+- **Correção (app):** `PerfilCompletoApi.capaPadraoId`; ids conhecidos (roma_coliseu, rio_cristo_redentor, london_big_ben, new_york_statue_of_liberty, sydney_opera_house) usam `assets/photos/login_carousel/<id>.jpg` do bundle, sem rede. Escolher capa padrão idem. Capa enviada e id desconhecido continuam na API.
+- **Teste:** `test/data/repositories/kan_169_capa_padrao_asset_test.dart`.
+- **Branch / PR:** `fix/kan-169-capa-padrao-asset` → `stage` (mayahtrip-app PR #30).
+- **Como testar AC-O2:** login com conta recém-criada (capa padrão), Home e Perfil por 8 s → 0 pedidos a `/me/profile/cover`; a capa do Perfil mostra a foto padrão. AC-O3: deve ficar ≤ 13 pedidos (um a menos que antes).

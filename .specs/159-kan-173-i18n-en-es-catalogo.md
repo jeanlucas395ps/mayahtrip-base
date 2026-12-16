@@ -3,7 +3,7 @@
 - Slug: `kan-173-i18n-en-es-catalogo`
 - Status: `rascunho`
 - Data: 2026-12-03
-- Última atualização: 2026-12-03
+- Última atualização: 2026-12-05
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-app`
 - Docs relacionados: `.docs/BUSINESS/35-idioma-e-moeda.md`, `.docs/BUSINESS/15-carteira-de-viagens.md`, `.docs/BUSINESS/16-viagem-capa-e-abas.md`, `.docs/BUSINESS/28-perfil.md`, `.docs/BUSINESS/27-maya.md`, `.docs/DESIGN_SYSTEM.md`, `.docs/QA.md` §3 App (textos em pt-BR/en/es)
@@ -146,3 +146,45 @@ Barra, Carteira, viagem, Perfil e Configurações passam por gen_l10n en/es (tú
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA flow stage, 03/12 21:05 — AC-O1/AC-O2 parcial e AC-O3)
+
+- **Achados do QA:** (1) cartão de viagem com 2 cidades mostra «Lisbon e Porto» em en/es; (2) com a UI em en/es, GET `/v1/trips`, `/v1/me/visits` e `/v1/catalog/places/{id}` saíam com `idioma=pt-BR`.
+- **Causas:** `Viagem.tituloCurto` juntava destinos com « e » fixo; a 1ª carga da Home rodava antes de ligar o idioma da UI (corrigido na KAN-156); o `PerfilViewModel` criava o `OndeJaEstiveViewModel` sem idioma (padrão pt-BR) para `/me/visits`.
+- **Correção (app):** `Viagem.tituloCurtoCom(junta)` com `AppLocalizations.novaViagemJuntaE` (« e » / « and » / « y », chave já existente) no cartão, capa, Carteira e Compartilhar; `PerfilViewModel(idioma:)` repassado ao `OndeJaEstiveViewModel`, com a Home passando o locale da UI. A ordem da 1ª carga vem da KAN-156.
+- **Teste:** `test/ui/features/carteira/kan_173_conector_idioma_test.dart`.
+- **Branch / PR:** `fix/kan-173-conector-idioma-ui` → `stage` (mayahtrip-app).
+- **Como testar:** AC-O1 `?lang=en` → barra, Carteira, viagem, Perfil e balão da Maya em en; cartão de 2 cidades «Lisbon and Porto». AC-O2 `?lang=es` → idem em es, «… y …». AC-O3 com a UI em en/es → GET /trips, /me/visits e /catalog/places/{id} com idioma=en/es.
+
+## Retrabalho 05/12 (feed Em alta e resíduos)
+
+O QA reprovou de novo o AC-O3 e apontou resíduos de pt: em `?lang=en`, a Home chamava `GET /v1/feed?aba=em-alta` sem `idioma`, e os cartões mostravam «LISBOA · 1 LIKE». No perfil e nas publicações, «Viajante curioso» e «Salvo por 0» continuavam em português. O título do dia «Dia livre» também aparecia na aba Roteiro («Dia livre 0 stops»).
+
+Correção:
+- `GET /v1/feed` passa a enviar `idioma=` com o locale da UI (Home «Em alta» e o feed do Explorar).
+- «Viajante curioso» e «Salvo por N» saíram dos literais e foram para l10n (en: «Curious traveler» / «Saved by N»; es: «Viajero curioso» / «Guardado por N»).
+
+«Dia livre» no título do dia da aba Roteiro **não foi alterado**: está na tela de roteiro em que o Dev1 trabalha (KAN-170 / KAN-194). O texto «Free day for now» (`roteiroDiaLivre`) já estava traduzido.
+
+Testes: `kan_159_em_alta_feed_test.dart` (idioma=en no feed) e `kan_173_residuos_i18n_test.dart`.
+PR app #55 (squash 66331cb).
+
+## Retrabalho 05/12 (2) — AC-O1 textos ainda em pt (QA 10532)
+- **Achado do QA:** com a UI em en continuavam em pt, no Perfil, «Publicações em breve», «Plano PRO» e «Seu plano PRO está ativo»; no Itinerary, o título do dia «Dia 1» (e «Dia livre»); no Explorar, os nomes acessíveis dos botões do post («Curtir, 0», «Comentários, 0», «Salvar», «Seguir», «Enviar», «Roteiro»). Menores: nota das paradas «4,4»/«0,0» em en e `GET /me/visits?idioma=pt-BR` no arranque com a UI em en.
+- **Causa:** textos fixos em pt nas views (e «Dia N»/«Dia livre» guardados em pt no modelo/API), fora das chaves de l10n.
+- **Correção (app):** varredura de Perfil, sheet de capa, Explorar e Roteiro (lista); cerca de 65 chaves novas nos 4 ARB (pt, pt_BR, en, es). No Roteiro só troca texto por chave: `textos_dia.dart` mostra «Dia N»/«Dia livre» no idioma da UI sem mexer nos dados ou na lógica. A nota das paradas e a do cartão do lugar usam o locale. O primeiro `GET /me/visits` espera um microtask, para sair com o idioma da UI.
+- **Só na stage:** os rótulos «Curtir, N» e «Comentários, N» (KAN-186) não existem na main; ficaram num commit extra da `-stage` (chaves `explorarCurtirRotulo` e `explorarComentariosRotulo`).
+- **Testes:** `test/ui/features/inicio/kan_173_telas_en_test.dart` (Perfil en/es, Roteiro en, Explorar en/es). Suíte completa verde. `explorar_view_test.dart` agora fixa o locale pt-BR.
+- **Fora de escopo:** «Dia N» nas folhas de inserir no roteiro, detalhe da parada e adicionar parada.
+
+## Retrabalho 05/12 (3) — AC-O1 resíduos de texto e formato (QA 10572)
+- **Achado do QA:** (a) com a UI em en e es, o cartão do lugar do post no Explorar mostrava «Comunidade» (pt) em lugares sem categoria de catálogo (`lugares_repository_api.dart`, `categoria: 'Comunidade'` fixo); (b) a distância entre paradas do Itinerary em en saía «4 min · 1,1 km» (vírgula); (c) observação: ao abrir o Perfil, `GET /feed?aba=para-voce` saía sem `idioma`.
+- **Causa:** (a) string de UI dentro do repositório; (b) `formatarDistanciaKm` trocava o ponto por vírgula à mão, sem locale; (c) `PublicacoesRepositoryApi` chamava `feed()` sem idioma.
+- **Correção (app):**
+  - (a) o repositório deixa `categoria` vazia e marca `Lugar.source = kFonteFeedComunidade`; o cartão do Explorar (`ResumoLugarCard`), a página do lugar e a folha de escolher lugar mostram `lugarCategoriaComunidade` (l10n: «Comunidade» / «Community» / «Comunidad») via `Lugar.categoriaExibida`. Categoria do post ou do catálogo continua tendo prioridade.
+  - (b) `formatarDistanciaKm` / `formatarDistanciaComEspaco` / `formatarTrechoCarro` recebem `locale` e usam `NumberFormat('0.0', locale)`; o conector do Roteiro (lista) passa o locale da UI: en «1.1 km», es/pt «1,1 km».
+  - (c) `PublicacoesRepositoryApi` aceita `idioma` e `inicio_view.dart` passa o idioma da UI (mesmo padrão do `/me/visits`).
+- **Testes (en e es, vermelhos antes):** `test/ui/features/inicio/kan_173_retrabalho3_test.dart` (11): repositório sem texto de UI, rótulo l10n, cartão do Explorar em en/es, distância em en/es/pt e no conector do Roteiro, `idioma=en|es|pt-BR` no feed do Perfil. Suíte completa verde (1107 na stage, 1013 na main).
+- **Branch para a stage:** `fix/kan-173-retrabalho3-stage` → mayahtrip-app PR #73 (squash 469b571).
+- **Branch para a main:** `fix/kan-173-conector-idioma-ui-main-v3` (commit d91b506 acrescentado ao PR #71, sem merge).
+- **Fora de escopo / observado:** em es, a linha «N consejos · ★ nota · Ver más» do cartão da parada estoura 18 px a 390 px de largura (problema de layout anterior, não tocado); «Lisbon» em es é dado (tradução só em en no banco local); o texto das paradas gerado pela IA não é texto de UI.

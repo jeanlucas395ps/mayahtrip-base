@@ -3,7 +3,7 @@
 - Slug: `kan-156-destino-idioma-interface`
 - Status: `rascunho`
 - Data: 2026-12-02
-- Última atualização: 2026-12-02
+- Última atualização: 2026-12-05
 - Responsável: Developer MayahTrip
 - Repositório: `mayahtrip-backend` (app só se precisar enviar o idioma)
 - Docs relacionados: `.docs/BUSINESS/35-idioma-e-moeda.md`, `.docs/BUSINESS/14-nova-viagem.md`, `.docs/BUSINESS/05-inicio.md`, `.docs/BUSINESS/15-carteira-de-viagens.md`, `.docs/BUSINESS/16-viagem-capa-e-abas.md`, `.docs/QA.md`
@@ -137,3 +137,12 @@ O destino tem de aparecer no mesmo idioma em que a pessoa escolheu a cidade. Ver
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA flow stage, 05/12 13:00 — AC-O2)
+
+- **Achado do QA:** API ok (pt-BR «Lisboa», en «Lisbon», es «Lisboa»). Em en, a Home mostrava «Lisboa»: a 1ª GET `/v1/trips` saía com `idioma=pt-BR` e alimentava «Sua próxima viagem»; só depois vinha `idioma=en`.
+- **Causa:** `InicioView.initState` disparava `InicioViewModel.atualizar()` antes de `didChangeDependencies` ligar o idioma da UI (`definirIdioma`) ao `ViagensRepositoryApi`, cujo padrão é `pt-BR`.
+- **Correção (app):** a 1ª carga sai em `didChangeDependencies`, logo depois de `definirIdioma` (com guarda para rodar uma vez). `viagens_*` não foi tocado (lock do Dev1).
+- **Teste:** `test/ui/features/inicio/kan_156_idioma_primeira_carga_test.dart` (en/es: nenhuma GET /trips com pt-BR).
+- **Branch / PR:** `fix/kan-156-idioma-ui-primeira-carga` → `stage` (mayahtrip-app).
+- **Como testar:** com a tradução pt-BR/es de Lisboa no DB local: AC-O1 pt-BR → «Lisboa» em Home, Carteira e viagem. AC-O2 `?lang=en` → «Lisbon» nas 3 telas e todas as GET /trips com idioma=en; `?lang=es` → «Lisboa» e idioma=es.

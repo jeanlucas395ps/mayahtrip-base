@@ -145,3 +145,12 @@ Após gerar «Roteiro sugerido», o app mostra estado «gerando» e depois as pa
 - [x] Sem pergunta bloqueante em aberto
 - [ ] Spec revisada com `refine-spec`
 - [ ] Aprovada pelo responsável
+
+## Retrabalho 05/12/2026 (QA 10401)
+
+- **AC-O1 (contagem app ≠ API):** a causa era a duplicação no backend (KAN-153, spec 143): um 2º POST generate com o app aberto arrancava outra geração no mesmo job. Corrigido no backend PR #32. O app não muda para este AC.
+- **AC-O2 («Gerando…» não aparece):** contrato novo, aditivo:
+  - `GET /v1/trips/{id}/itinerary` passa a trazer `generation: { jobId: string, status: 'running' } | null`.
+  - Só conta um job `pending`/`processing` iniciado há menos de 20 minutos; um job preso não fica «Gerando» para sempre.
+  - O app (`RoteiroApiLido.jobEmCurso`) guarda o `jobGeracaoId` no `carregarRoteiro` quando ainda não conhece job nem erro. A tela segue o SSE e mostra «Gerando…» em vez de «Dia livre», também com reload, POST externo ou outro dispositivo.
+- **AC-O3:** sem mudança (passou no QA 10401).

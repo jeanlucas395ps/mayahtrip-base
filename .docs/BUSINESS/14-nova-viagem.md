@@ -24,11 +24,11 @@ Cartão “Nova viagem” do Início, botão “+ Nova” da Carteira, Ações r
 ## Passo 3 — Quem vai com você? (“Dá para convidar depois também.”)
 - 4 atalhos (grade 2 colunas, raio 22 px): **Sozinho** (1 adulto), **Casal** (2, padrão), **Família** (2 adultos · 2 crianças), **Amigos** (4). Selecionado: borda 2 px roxa, fundo `#F8F7FF`.
 - Contadores Adultos (1–10) e Crianças (0–10). Mexer nos contadores desmarca o atalho.
-- Campo opcional “E-mail de quem vai junto”.
+- Convite por e-mail (requisito, decisão Jean 02/12/2026 14:41 — **“Convidar até 10”**): campo “E-mail de quem vai junto”; cada e-mail válido entra numa lista (normalizado em minúsculas), pode ser removido, e o app recusa e-mail inválido (erro), duplicado (“Esse e-mail já foi adicionado.”) e o 11º (“Limite de 10 convites.”).
 
 ## Passo 4 — Como quer começar? (“Tudo continua editável depois.”)
 Três opções (cartões raio 22 px, ícone 44 px):
-1. **Roteiro sugerido** (etiqueta lima “Mais rápido”) — “Montamos dia a dia com os lugares mais bem avaliados, organizados por bairro.” Mostra ainda: “O que não pode faltar? (opcional)” (Gastronomia [padrão], História e cultura, Vida noturna, Compras, Natureza, Arte) e **Ritmo** (Tranquilo · Equilibrado [padrão] · Intenso).
+1. **Roteiro sugerido** (etiqueta lima “Mais rápido”) — “Montamos dia a dia com os lugares mais bem avaliados, organizados por bairro.” Mostra ainda: **Orçamento** (requisito, decisão Jean 02/12/2026 14:41): Econômico, **Moderado (padrão)** ou Luxuoso, exibido com a moeda de exibição ativa do perfil; o app envia à API o valor de referência 1500 / 4000 / 10000 nessa moeda. Mostra ainda: “O que não pode faltar? (opcional)” (Gastronomia [padrão], História e cultura, Vida noturna, Compras, Natureza, Arte) e **Ritmo** (Tranquilo · Equilibrado [padrão] · Intenso).
 2. **Roteiro da comunidade** — “Comece pelo roteiro de quem já foi e ajuste do seu jeito.” Mostra cartões de roteiros (240 × 150 px) com autor, nota e nº de usos.
 3. **Começar do zero** — “Dias vazios. Você adiciona os lugares que salvar.”
 
@@ -41,7 +41,7 @@ Tela cheia com a foto do destino (zoom 1,15 → 1,02 em 4 s) sob véu `rgba(21,1
 - Do zero: “Criando os dias da viagem” → “Preparando gastos e checklist” → “Pronto!”
 
 ## Resultado
-- Viagem criada com nome = destinos unidos por “ e ”, 1 dia por dia do período, cidades distribuídas proporcionalmente entre os dias.
+- Viagem criada com nome = destinos unidos por “ e ”, 1 dia por dia do período, cidades distribuídas proporcionalmente entre os dias como overnight sugerido (KAN-202: preferência, não exclusividade — um dia pode ter paradas de várias cidades).
 - Ritmo **Tranquilo** limita a 3 paradas por dia.
 - Mala inicial: Essenciais (Documento de identidade, Cartão de crédito, Carregador) e Roupas (Calçado confortável, Casaco leve).
 - Participantes: o criador como **Dono**; demais adultos como Viajante supremo (nomes provisórios).
