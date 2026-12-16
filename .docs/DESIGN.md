@@ -44,55 +44,57 @@ colors:
   noite-lavanda-texto: "#C9C1FF"
   noite-soft-btn: "#24203E"
 typography:
+  # KAN-368: Bricolage Grotesque (display) + Figtree (corpo).
   display:
-    fontFamily: "Instrument Serif, Georgia, serif"
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
     fontSize: 64px
     fontWeight: 400
     lineHeight: 0.95
-    letterSpacing: -0.01em
+    letterSpacing: -0.025em
   headline:
-    fontFamily: "Instrument Serif, Georgia, serif"
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
     fontSize: 42px
     fontWeight: 400
     lineHeight: 1.02
-    letterSpacing: -0.01em
+    letterSpacing: -0.025em
   title-editorial:
-    fontFamily: "Instrument Serif, Georgia, serif"
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
     fontSize: 32px
     fontWeight: 400
     lineHeight: 1
+    letterSpacing: -0.025em
   h1:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: 30px
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: -0.035em
   h2:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: 19px
     fontWeight: 800
     letterSpacing: -0.025em
   h3:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: 16px
     fontWeight: 700
     letterSpacing: -0.01em
   body:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: 15px
     fontWeight: 500
     lineHeight: 1.45
   body-sm:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: 13px
     fontWeight: 500
     lineHeight: 1.5
   caption:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: 12px
     fontWeight: 500
   label-kicker:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: 11px
     fontWeight: 800
     letterSpacing: 0.14em
@@ -208,7 +210,7 @@ A densidade é média-baixa: margens laterais de 20 px, blocos separados por 14�
 
 **Key Characteristics:**
 - Roxo `#2B207F` para ação; lima `#C9FF27` como acento (selos, CTA secundário, progresso, ícones sobre roxo).
-- Serifa editorial (Instrument Serif) para nomes de lugares, viagens e números de destaque; Plus Jakarta Sans para todo o resto.
+- Grotesca condensada (Bricolage Grotesque) para nomes de lugares, viagens e números de destaque; Figtree para todo o resto. KAN-368.
 - Cantos generosos (16–30 px), formas em pílula para botões e chips.
 - Fotos com degradê escuro de baixo para cima e texto branco por cima.
 - Movimento com curva “iOS-like” `cubic-bezier(.32,.72,0,1)`; toque comprime para 0,96.
@@ -273,33 +275,33 @@ Hospedagem `#2B207F` · Transporte `#6A5CE0` · Alimentação `#A89BFF` · Ativi
 
 ## Typography
 
-**Display Font:** Instrument Serif 400 (regular e *itálico*), fallback Georgia, serif.
-**Body Font:** Plus Jakarta Sans 400/500/600/700/800, fallback system-ui, sans-serif.
-Ambas do Google Fonts (licença OFL).
+**Display Font:** Bricolage Grotesque 400/600/700, −2,5% letter-spacing, fallback system-ui, sans-serif. KAN-368.
+**Body Font:** Figtree 400/600/700/800, fallback system-ui, sans-serif. KAN-368.
+Ambas do Google Fonts (licença OFL); empacotadas como assets em `assets/fonts/`.
 
-**Character:** a serifa editorial dá o tom de revista de viagem aos nomes de lugares e às frases de impacto; a Jakarta, geométrica e pesada nos títulos, mantém a interface direta e legível.
+**Character:** a grotesca condensada dá ao título o caráter editorial de guia de viagem sem depender de serif; a Figtree, geométrica e amigável, mantém a interface directa e legível.
 
 ### Hierarquia
-| Papel | Fonte | Tamanho / peso | Line-height | Onde |
-| --- | --- | --- | --- | --- |
-| Display | Instrument Serif | 64 px / 400 | 0,95 | Percentual “do mundo” |
-| Hero | Instrument Serif | 50–56 px / 400 | 1 | Nome do lugar e da viagem nas capas (44 px se nome > 9 caracteres), valor do gasto (52 px; 42 px se longo), valor no novo gasto (54 px) |
-| Headline | Instrument Serif | 42–46 px / 400 | 1–1,02 | Título do Início, login, assistente (44 px) |
-| Título editorial | Instrument Serif | 32–40 px / 400 | 1 | Nome no cartão de viagem (32), feed (40), perfil (36), folhas de confirmação (34–36) |
-| Editorial pequeno | Instrument Serif | 22–28 px / 400 | 1 | Cartões de cidade (26), carteira animada (22–24), frase da abertura (22) |
-| h1 | Jakarta | 30 px / 800, −0,035em | 1,1 | “Carteira de viagens” |
-| h2 | Jakarta | 19 px / 800, −0,025em | — | Títulos de seção e de folha |
-| h3 | Jakarta | 16 px / 700, −0,01em | — | Títulos de cartão/linha |
-| Corpo | Jakarta | 15 px / 500–700 | 1,45 | Nome de parada, mensagens da Maya, campos |
-| Corpo pequeno (sm) | Jakarta | 13 px | 1,45–1,5 | Subtítulos, dicas, legendas |
-| Legenda (xs) | Jakarta | 12 px | — | Metadados, rótulos de campo (700) |
-| Kicker | Jakarta | 11 px / 800, +0,14em (+0,1em em seções), MAIÚSCULAS | — | Rótulos acima de títulos e de grupos |
-| Micro | Jakarta | 10–11 px / 700–800 | — | Contadores de badge, rótulos do mapa |
+| Papel | Fonte | Tamanho / peso | Line-height | Letter-spacing | Onde |
+| --- | --- | --- | --- | --- | --- |
+| Display | Bricolage Grotesque | 64 px / 400 | 0,95 | −2,5% | Percentual “do mundo” |
+| Hero | Bricolage Grotesque | 50–56 px / 400 | 1 | −2,5% | Nome do lugar e da viagem nas capas (44 px se nome > 9 caracteres), valor do gasto (52 px; 42 px se longo), valor no novo gasto (54 px) |
+| Headline | Bricolage Grotesque | 42–46 px / 400 | 1–1,02 | −2,5% | Título do Início, login, assistente (44 px) |
+| Título editorial | Bricolage Grotesque | 32–40 px / 400 | 1 | −2,5% | Nome no cartão de viagem (32), feed (40), perfil (36), folhas de confirmação (34–36) |
+| Editorial pequeno | Bricolage Grotesque | 22–28 px / 400 | 1 | −2,5% | Cartões de cidade (26), carteira animada (22–24), frase da abertura (22) |
+| h1 | Figtree | 30 px / 800, −0,035em | 1,1 | −3,5% | “Carteira de viagens” |
+| h2 | Figtree | 19 px / 800, −0,025em | — | −2,5% | Títulos de seção e de folha |
+| h3 | Figtree | 16 px / 700, −0,01em | — | −1% | Títulos de cartão/linha |
+| Corpo | Figtree | 15 px / 500–700 | 1,45 | — | Nome de parada, mensagens da Maya, campos |
+| Corpo pequeno (sm) | Figtree | 13 px | 1,45–1,5 | — | Subtítulos, dicas, legendas |
+| Legenda (xs) | Figtree | 12 px | — | — | Metadados, rótulos de campo (700) |
+| Kicker | Figtree | 11 px / 800, +0,14em (+0,1em em seções), MAIÚSCULAS | — | +14% | Rótulos acima de títulos e de grupos |
+| Micro | Figtree | 10–11 px / 700–800 | — | — | Contadores de badge, rótulos do mapa |
 
-Itálico da serifa é usado para **uma palavra de ênfase** por frase (“*curiosidade*”, “*inteira*”, “*Viaje mais.*”), muitas vezes colorida (roxo no claro, lima no escuro). Números do dia a dia (valores em linhas, contadores) ficam em Jakarta 700.
+Números do dia a dia (valores em linhas, contadores) ficam em Figtree 700.
 
 ### Named Rules
-**A Regra da Serifa com Propósito.** Instrument Serif só para nomes próprios (lugares, viagens, pessoas no perfil), grandes números de destaque e frases de marca. Nunca em botões, rótulos, campos ou listas.
+**A Regra do Display com Propósito.** Bricolage Grotesque só para nomes próprios (lugares, viagens, pessoas no perfil), grandes números de destaque e frases de marca. Nunca em botões, rótulos, campos ou listas.
 
 ## Layout
 
@@ -579,7 +581,7 @@ Feed, abertura, login e fotos não mudam. Transição de fundo 400 ms.
 | Design | Flutter |
 | --- | --- |
 | Tokens de cor | `ThemeExtension` próprio (`MayahTripColors`), registrado em `ThemeData.extensions` para claro e noturno, com os nomes de `DESIGN.md` (roxo, lima, tinta noite, névoa etc.) — decidido em 2026-11-16, ver ADR em `mayahtrip-app/adrs/` |
-| Fontes | Plus Jakarta Sans e Instrument Serif empacotadas como assets (OFL) em `assets/fonts/` — decidido em 2026-11-16 (sem dependência de rede na abertura/telas iniciais), ver ADR em `mayahtrip-app/adrs/` |
+| Fontes | Bricolage Grotesque e Figtree empacotadas como assets (OFL) em `assets/fonts/` — swap de fontes em KAN-368 (2026-12-13), sem dependência de rede na abertura/telas iniciais, ver ADR em `mayahtrip-app/adrs/` |
 | Curvas | `Cubic(0.32, 0.72, 0, 1)`, `Cubic(0.2, 0.8, 0.2, 1)`, `Cubic(0.3, 1.5, 0.5, 1)` |
 | Folhas | `showModalBottomSheet` com `isScrollControlled`, raio 30, alça própria |
 | Tema | `ThemeMode.system` como padrão |
@@ -606,7 +608,7 @@ Referência visual executável: protótipo HTML (artefato “MayahTrip · protó
 | `find-skills` / `skill-creator` | vercel-labs / anthropics | Descobrir ou criar novas skills |
 
 ### Ferramentas e bibliotecas de referência
-- **Google Fonts** — Plus Jakarta Sans, Instrument Serif (OFL).
+- **Google Fonts** — Bricolage Grotesque, Figtree (OFL). KAN-368.
 - **circle-flags** (MIT) — bandeiras circulares.
 - **d3-geo + world-atlas + topojson-client + i18n-iso-countries** — geração do mapa-múndi (`world.json`) do protótipo.
 - **Playwright** — screenshots de verificação (deviceScaleFactor 2 para revisão humana).
@@ -639,7 +641,7 @@ Regras confirmadas pelo Jean durante o desenho do protótipo.
 - **Don't** colocar a IA como caminho principal: a Maya é um balão de dúvidas; criação de viagem é um assistente de 4 passos.
 - **Don't** dar uma cor diferente para cada ícone de uma mesma família.
 - **Don't** usar lima como texto sobre fundo claro.
-- **Don't** usar Instrument Serif em botões, rótulos ou campos.
+- **Don't** usar Bricolage Grotesque em botões, rótulos ou campos.
 - **Don't** adicionar selos “Explorador”/verificado nem botão de mensagem/chat no perfil.
 - **Don't** recolocar botões “Editar / Compartilhar / Meu mapa” soltos no topo do perfil (o perfil tem só **Editar perfil** + ícone de compartilhar ao lado da foto).
 - **Don't** criar telas fora da paleta e dos tokens acima; valor novo precisa ser adicionado aqui primeiro.
